@@ -55,6 +55,7 @@ Stage values: `—` not started · `Drafted` · `In review` · `Approved` · `In
 
 | ID | BA | Design | Planning | Implementation | Test | Delivery |
 |---|---|---|---|---|---|---|
-| F-01 … F-17 | Drafted (pending G1) | — | — | — | — | — |
+| F-01 … F-14 | Approved (G1) | Drafted (submitted, pending review) | — | — | — | — |
+| F-15 … F-17 | Approved (G1) | n/a (non-visual) | — | — | — | — |
 
 Progress metric: a feature counts as complete only at **Done** in every stage; overall progress = Σ(feature weight × stage completion) as defined in `PROJECT-TRACKING.md` §7.

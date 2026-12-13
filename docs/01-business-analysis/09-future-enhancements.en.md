@@ -14,3 +14,4 @@
 | FE-10 | Multiple images per asset. | Q7 (derived) |
 | FE-11 | Production hardening and official compliance (e.g., NCA/PDPL). | General |
 | FE-12 | Duplicate-merge tool. | Analysis |
+| FE-13 | Search-behavior enhancements: Arabic-Indic/Persian digit normalization and multi-word matching behavior. | DEC-33 |

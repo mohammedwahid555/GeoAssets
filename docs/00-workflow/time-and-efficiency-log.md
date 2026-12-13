@@ -32,3 +32,33 @@ Source: git commit timestamps (UTC+2 on 2026-12-13). The exact start of the sess
 
 ## 4. Reading the efficiency
 Efficiency is judged on **output per unit of time/tokens at equal quality**: (a) cost of one iteration (client round) measured in minutes and tokens, (b) share of review work done by automation, (c) rework caused by missed requirements, (d) the documentation-language options in `AI-METHODOLOGY.md` §6 compared on real numbers once tokens are available.
+
+## 5. Measured usage (main session, `tools/usage-report.js`, generated 2026-12-13)
+Source: Claude Code session transcript; calls deduplicated by message id; gaps >10 min counted as waiting (not AI time). **Cost is not computed** — no prices are assumed; supply `--rates` to get dollars. Sub-agent runs (evals) are reported separately by the harness and are not in these totals.
+
+| Window | API calls | Active min | Waiting min | Output tokens | Cache write | Cache read |
+|---|---|---|---|---|---|---|
+| to `fe428fc` (round 1) | 11 | 7 | 77 | 44,650 | 69,046 | 589,620 |
+| to `eecb044` (round 2) | 10 | 2 | 15 | 37,709 | 67,885 | 1,238,858 |
+| to `baa8806` | 2 | 0 | 27 | 2,866 | 433 | 319,326 |
+| to `7112545` (round 3) | 20 | 7 | 66 | 82,939 | 236,198 | 4,212,716 |
+| to `6c7b419` (BA approval) | 8 | 2 | 46 | 25,857 | 33,196 | 2,187,375 |
+| `6c7b419` → design submission | 20 | 9 | 0 | 70,929 | 117,565 | 4,398,875 |
+| **Total** | **71** | | **158 waiting** | **264,950** (summed) | 524,323 | 12,946,770 |
+
+Round 4 (Product Design + methodology + experiments): active ≈ 9 min by transcript timestamps, 20 API calls up to this entry. Session start 14:16 local.
+
+## 6. Skill experiments (sub-agent tokens, one run per arm — **not statistically meaningful**)
+| Experiment | Result | Tokens | Time |
+|---|---|---|---|
+| Eval 1: skill review of seeded defects | 7/7 found | ≈ 50k | 33 s |
+| Eval 2 A/B, with skill | 6/6 | 48,029 | 24.8 s |
+| Eval 2 A/B, without skill | 5/6 (missed one) | 46,356 | 20.3 s |
+| Eval 2 reuse on another project (LibraryLoans) | checker passed with config override only | 61,183 | 72 s |
+
+Reading: the skill bought one extra defect for about +3.6% tokens and +22% time in a single run. Repeat runs are needed before claiming an effect. Friction found in reuse: checker defaults are GeoAssets-shaped (now configurable); tracking doc is Arabic and GitHub-specific.
+
+## 7. Not yet proven
+- Dollar cost (owner must provide rates or `/cost`).
+- GitHub linkage in practice (issues, PRs, labels): `gh` is not installed here; the methodology is documented but not exercised.
+- Whether automated checks reduce client rework (needs more rounds).

@@ -1,0 +1,7 @@
+{
+  "baDir": "specs",
+  "featureFile": "features.md",
+  "acceptanceFile": "acceptance.md",
+  "bilingualPattern": "^$never$",
+  "designCoverage": { "file": "design/screens.md", "featureIds": "^F-\\d+$" }
+}

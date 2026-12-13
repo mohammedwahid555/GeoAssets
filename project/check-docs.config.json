@@ -1,0 +1,3 @@
+{
+  "designCoverage": { "file": "docs/02-product-design/screens.md", "featureIds": "^F-(0[1-9]|1[0-4])$" }
+}
