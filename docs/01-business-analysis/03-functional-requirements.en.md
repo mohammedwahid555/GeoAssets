@@ -1,0 +1,57 @@
+# 03 — Functional Requirements
+
+Priority: M = Must. Source: Brief = original brief; Q# = client Q&A answer number.
+
+## Authentication & Users
+| ID | Requirement | Actor | Source | Acceptance criteria |
+|---|---|---|---|---|
+| FR-AUTH-01 | The system shall authenticate users with username and password. | All | Q1 | Given valid credentials → access granted per role. Given invalid → generic error, no access. |
+| FR-AUTH-02 | The system shall allow logout and end the session. | All | Q1 | After logout, protected pages require login again. |
+| FR-AUTH-03 | The system shall not offer self-registration. | — | Q1 | No public sign-up page/endpoint exists. |
+| FR-AUTH-04 | Unauthenticated visitors shall not access any data. | — | Brief (data protection) | Any data URL/API without a session is rejected. |
+| FR-USR-01 | Admin shall create user accounts (username, initial password, role Admin/Viewer, display name). | Admin | Q1 | Usernames unique; new user can log in. |
+| FR-USR-02 | Admin shall edit a user's details and role. | Admin | Q1 | Change takes effect at next request/login. |
+| FR-USR-03 | Admin shall deactivate/reactivate a user. | Admin | Q1, OI-02 | Deactivated user cannot log in; data they touched remains. |
+| FR-USR-04 | Admin shall reset a user's password. | Admin | Q1, OI-01 | User logs in with the new password; old one invalid. |
+
+## Assets
+| ID | Requirement | Actor | Source | Acceptance criteria |
+|---|---|---|---|---|
+| FR-AST-01 | Admin shall register an asset with: name, category, status, location, optional image, optional notes. | Admin | Brief | Asset saved only if mandatory fields valid (BR-11). |
+| FR-AST-02 | The system shall generate a unique, immutable asset number automatically. | System | Q2 | Number never editable, never reused, unique across all assets incl. deleted. |
+| FR-AST-03 | The system shall set the registration date automatically at creation. | System | Brief | Date equals creation time; not editable. |
+| FR-AST-04 | Admin shall edit asset name, category, status, location, image, notes. | Admin | Brief | Number and registration date remain unchanged. |
+| FR-AST-05 | Admin shall delete an asset (soft delete) after confirmation. | Admin | Brief, Q3 | Deleted asset disappears from list, map, search, dashboard (BR-02). |
+| FR-AST-06 | All users shall view a searchable, filterable asset list. | All | Brief, OI-05 | Filter by category, status; search by name/number/notes; deleted excluded. |
+| FR-AST-07 | All users shall view full details of an asset. | All | Brief | Shows all 8 fields; image if present. |
+| FR-AST-08 | Admin shall attach at most one image (JPG/PNG, ≤ 5 MB) and replace/remove it. | Admin | Q7 | Other types/larger files rejected with clear message. |
+| FR-AST-09 | Status shall be one of: Good / Needs maintenance / Out of service. | Admin | Brief | No other value accepted. Only current status stored (BR-06). |
+
+## Categories
+| ID | Requirement | Actor | Source | Acceptance criteria |
+|---|---|---|---|---|
+| FR-CAT-01 | Admin shall add and edit categories (e.g., street lights, trees, signage). | Admin | Brief | Name saved in AR and EN (OI-06). |
+| FR-CAT-02 | All users shall see category names in the UI language; Admin sees the list of categories. | All | Brief | — |
+| FR-CAT-03 | Admin shall delete a category only if no asset (active or soft-deleted) uses it. | Admin | Q6 | Otherwise blocked with explanatory message; no auto-reassign. |
+| FR-CAT-04 | Category names shall be unique. | System | OI-12 | Duplicate rejected. |
+
+## Interactive Map
+| ID | Requirement | Actor | Source | Acceptance criteria |
+|---|---|---|---|---|
+| FR-MAP-01 | Admin shall set an asset's location by choosing/adjusting a point on the map. | Admin | Brief | Coordinates saved; adjustable before save. |
+| FR-MAP-02 | The map shall display all active assets. | All | Brief | Deleted assets never shown. |
+| FR-MAP-03 | The map shall distinguish assets by status (color **and** a second cue, e.g., icon/shape) with a legend. | All | Brief, NFR-UX-03 | Three statuses visually distinct, incl. for color-blind users. |
+| FR-MAP-04 | Selecting an asset shall show its data. | All | Brief | Popup/panel shows number, name, category, status, notes, date, image. |
+| FR-MAP-05 | Search and filter shall apply to the map. | All | Brief | Map shows only matching assets. |
+| FR-MAP-06 | When saving a location, the system shall warn if an active asset of the same category is within ≤ 10 m; Admin may proceed without justification. | Admin | Q5, BR-03 | Warning lists nearby assets (number, name, distance); "Continue" saves; "Cancel" returns. |
+| FR-MAP-07 | Map scope is Saudi Arabia (default view and valid coordinates). | All | Q10 | Default view covers KSA. |
+
+## Dashboard
+| ID | Requirement | Actor | Source | Acceptance criteria |
+|---|---|---|---|---|
+| FR-DSH-01 | Show total number of assets. | Admin | Brief | Equals count of active assets. |
+| FR-DSH-02 | Show asset count by category. | Admin | Brief | Sum equals total. |
+| FR-DSH-03 | Show asset count by status. | Admin | Brief | Sum equals total. |
+| FR-DSH-04 | Indicators shall exclude soft-deleted assets. | Admin | Q3 | Deleting an asset reduces counts. |
+
+Viewer access to the dashboard: OI-09 (default: Admin only).
