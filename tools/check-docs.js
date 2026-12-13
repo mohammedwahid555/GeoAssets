@@ -16,6 +16,7 @@ const DEFAULTS = {
   mustHaveFeature: ['^FR-', '^NFR-', '^BR-'],
   mustHaveAcceptance: ['^FR-', '^BR-'],
   minCriteriaLength: 10,
+  engineeringCoverage: null,       // {"specFile": "docs/03-engineering-planning/02-technical-specification.md", "taskFile": "docs/03-engineering-planning/06-task-breakdown.md"}
   designCoverage: null,            // {"file": "docs/02-product-design/screens.md", "featureIds": "^F-(0[1-9]|1[0-4])$"}
 };
 function loadConfig(root) {
@@ -25,7 +26,7 @@ function loadConfig(root) {
 const read = f => fs.readFileSync(f, 'utf8');
 function expandRanges(text) {                              // FR-USR-01..04 / BR-13..16 -> every ID
   const out = [];
-  for (const m of text.matchAll(/((?:N?FR)-[A-Z0-9]+-|BR-)(\d+)\.\.(\d+)/g)) {
+  for (const m of text.matchAll(/((?:N?FR)-[A-Z0-9]+-|BR-)(\d+)(?:\.\.|…)(\d+)/g)) {
     const w = m[2].length;
     for (let i = +m[2]; i <= +m[3]; i++) out.push(m[1] + String(i).padStart(w, '0'));
   }
@@ -41,6 +42,9 @@ function run(root, opts = {}) {
   const extra = {};                                         // design file participates in definitions/references
   if (C.designCoverage) { const p = path.join(root, C.designCoverage.file);
     if (fs.existsSync(p)) extra[C.designCoverage.file] = read(p); else errors.push(`design: ${C.designCoverage.file} is missing`); }
+  const eng = {};
+  if (C.engineeringCoverage) for (const k of ['specFile', 'taskFile']) { const p = path.join(root, C.engineeringCoverage[k]);
+    if (fs.existsSync(p)) eng[k] = read(p); else errors.push(`engineering: ${C.engineeringCoverage[k]} is missing`); }
   const all = Object.assign({}, text, extra);
 
   // 1. translation drift (SSOT policy: warning; --gate makes it an error)
@@ -83,6 +87,15 @@ function run(root, opts = {}) {
     for (const line of dtext.split('\n')) { const m = line.match(/^\|\s*(S-\d+)\s*\|/);
       if (m && !/\bF-\d+\b/.test(line)) errors.push(`design: ${m[1]} cites no feature`); }
   }
+  if (C.engineeringCoverage && eng.specFile) {
+    const sids = idsIn(eng.specFile), spec = C.engineeringCoverage.specFile;
+    for (const id of defined) if (/^N?FR-/.test(id) && !sids.has(id)) errors.push(`engineering: ${id} is not mapped to a design element in ${spec}`);
+    for (const id of sids) if (/^(N?FR|BR)-/.test(id) && !defined.has(id)) errors.push(`undefined: ${id} referenced in ${spec}`);
+  }
+  if (C.engineeringCoverage && eng.taskFile) {
+    const tids = idsIn(eng.taskFile), fre = new RegExp(C.engineeringCoverage.featureIds || '^F-\\d+$');
+    for (const id of defined) if (/^F-\d+$/.test(id) && fre.test(id) && !tids.has(id)) errors.push(`engineering: ${id} has no task in ${C.engineeringCoverage.taskFile}`);
+  }
   const n = re => [...defined].filter(i => re.test(i)).length;
   return { errors, warnings, counts: { files: files.length, ids: defined.size, features: n(/^F-\d+$/), scenarios: n(/^AC-/), screens: n(/^S-\d+$/) } };
 }
@@ -92,7 +105,8 @@ function selftest(root) {
   const copy = () => { const t = fs.mkdtempSync(path.join(tmp, 'c-'));
     const cp = (from, to) => { fs.mkdirSync(to, { recursive: true }); for (const f of fs.readdirSync(from)) { const s = path.join(from, f); if (fs.statSync(s).isFile()) fs.copyFileSync(s, path.join(to, f)); } };
     cp(path.join(root, C.baDir), path.join(t, C.baDir)); cp(path.join(root, 'project'), path.join(t, 'project'));
-    if (C.designCoverage) cp(path.join(root, path.dirname(C.designCoverage.file)), path.join(t, path.dirname(C.designCoverage.file))); return t; };
+    if (C.designCoverage) cp(path.join(root, path.dirname(C.designCoverage.file)), path.join(t, path.dirname(C.designCoverage.file)));
+    if (C.engineeringCoverage) cp(path.join(root, path.dirname(C.engineeringCoverage.specFile)), path.join(t, path.dirname(C.engineeringCoverage.specFile))); return t; };
   const ba = (t, f) => path.join(t, C.baDir, f);
   const cases = [
     ['missing Arabic file (gate mode)', t => fs.unlinkSync(ba(t, '04-business-rules.ar.md')), /only one language/, { gate: true }],
@@ -105,6 +119,9 @@ function selftest(root) {
   if (C.designCoverage) cases.push(
     ['feature without screen', t => { const p = path.join(t, C.designCoverage.file); fs.writeFileSync(p, read(p).replace(/\bF-13\b/g, 'F-xx')); }, /design: F-13 has no screen/, {}],
     ['screen without feature', t => fs.appendFileSync(path.join(t, C.designCoverage.file), '\n| S-99 | Orphan screen | none |\n'), /design: S-99 cites no feature/, {}]);
+  if (C.engineeringCoverage) cases.push(
+    ['requirement missing from technical spec', t => { const p = path.join(t, C.engineeringCoverage.specFile); fs.writeFileSync(p, read(p).replace(/FR-DSH-01/g, 'FR-xx').replace(/FR-DSH-01…04/g, 'x')); }, /engineering: FR-DSH-0\d is not mapped/, {}],
+    ['feature without task', t => { const p = path.join(t, C.engineeringCoverage.taskFile); fs.writeFileSync(p, read(p).replace(/\bF-13\b/g, 'F-xx')); }, /engineering: F-13 has no task/, {}]);
   let failed = 0;
   const clean = run(root); console.log(`baseline: ${clean.errors.length === 0 ? 'clean' : 'NOT CLEAN: ' + clean.errors[0]}`); if (clean.errors.length) failed++;
   for (const [name, mutate, expect, o] of cases) {

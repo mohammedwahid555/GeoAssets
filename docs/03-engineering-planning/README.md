@@ -9,3 +9,6 @@ Start condition: G1 approved ✔ (2026-12-13) **and** Product Design submitted; 
 4. Architecture, data model, API outline, security design (server-side RBAC, technical/security logging), i18n/RTL and date handling.
 5. Performance plan: page load ≤ 3 s, search/filter ≤ 2 s; **documented test environment and conditions**; scalability study beyond 10,000 assets (DEC-20).
 6. Test strategy (test cases derived from `13-acceptance-criteria.md`), test-data plan (10,000 assets, DEC-27), tasks per feature, delivery plan, GitHub setup (Projects, Actions).
+
+## Delivered drafts (2026-12-13, G3 not approved)
+`01` technology study · `02` technical specification · `03` performance/test/delivery plan · `04` open items · `05` test-case matrix (generated: `node tools/gen-test-matrix.js`, freshness: `--check`) · `06` task breakdown · `07` Arabic approval package. Checks: `node tools/check-docs.js` now also verifies every FR/NFR is mapped in `02` and every feature has a task in `06`.

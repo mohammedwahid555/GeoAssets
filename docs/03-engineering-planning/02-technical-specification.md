@@ -40,15 +40,15 @@ UI strings in two catalogs; `dir`/`lang` set on the document; CSS logical proper
 ## 7. FR/NFR → design element (summary)
 | Requirement group | Element |
 |---|---|
-| FR-AUTH-01…04, NFR-SEC-01/03 | §3, DEC-ENG-06, sessions table |
+| FR-AUTH-01…04, NFR-SEC-01, NFR-SEC-03 | §3, DEC-ENG-06, sessions table |
 | FR-USR-01…07 | users service, transactional rules |
 | FR-CAT-01…04 | categories service, unique indexes, FK RESTRICT |
 | FR-AST-01…10 | assets service, number sequence, validation module |
-| FR-AST-08, NFR-SEC-04/06 | image service DEC-ENG-07 |
+| FR-AST-08, NFR-SEC-04, NFR-SEC-06 | image service DEC-ENG-07 |
 | FR-MAP-01…09, NFR-GEO-01 | MapLibre client; boundary + proximity in PostGIS; GPS via browser API with manual fallback |
 | FR-DSH-01…04 | aggregate query on non-deleted assets |
 | NFR-I18N-01…03, NFR-UX-01…03 | §6 and design system |
 | NFR-PERF-01…04 | `03-test-and-delivery-plan.md` §1 |
-| NFR-SEC-02/05/07 | §5 |
-| NFR-DATA-01/02 | constraints; test-data plan |
+| NFR-SEC-02, NFR-SEC-05, NFR-SEC-07 | §5 |
+| NFR-DATA-01, NFR-DATA-02 | constraints; test-data plan |
 | NFR-COST-01, NFR-ENV-01, NFR-BRW-01 | DEC-ENG-01…08 (free components), latest Chrome/Edge/Safari/Firefox |

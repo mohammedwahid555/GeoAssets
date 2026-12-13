@@ -1,3 +1,4 @@
 {
-  "designCoverage": { "file": "docs/02-product-design/screens.md", "featureIds": "^F-(0[1-9]|1[0-4])$" }
+  "designCoverage": { "file": "docs/02-product-design/screens.md", "featureIds": "^F-(0[1-9]|1[0-4])$" },
+  "engineeringCoverage": { "specFile": "docs/03-engineering-planning/02-technical-specification.md", "taskFile": "docs/03-engineering-planning/06-task-breakdown.md", "featureIds": "^F-\\d+$" }
 }

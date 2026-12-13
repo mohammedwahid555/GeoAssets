@@ -17,4 +17,4 @@ Client-approved specific decisions so far: DEC-01…DEC-36. Phase approvals reco
 _None._
 
 ## Engineering Planning (2026-12-13)
-Started in parallel with the design visual review (DEC-36). Drafts: `docs/03-engineering-planning/01…04`. Document review: drafted. Decisions: OI-ENG-01…07 open. Human approval (G3): **not requested**. Implementation: **not started**.
+Started in parallel with the design visual review (DEC-36). Drafts: `docs/03-engineering-planning/01…04`. Document review: drafted; automated checks pass (requirement→design element, feature→task, test matrix 130/130). Decisions: OI-ENG-01…07 open. Human approval (G3): **not requested**. Implementation: **not started**.

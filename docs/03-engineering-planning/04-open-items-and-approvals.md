@@ -1,6 +1,6 @@
 # 04 — Engineering Open Items and Approval Checklist
 
-Status: **G3 NOT approved.** Implementation must not start. Items below need the client; each has a proposed default that applies only if the client accepts it.
+Status: **G3 NOT approved** (package: `07-g3-approval-package.ar.md`). Implementation must not start. Items below need the client; each has a proposed default that applies only if the client accepts it.
 
 | ID | Question | Proposed default | Blocks |
 |---|---|---|---|
@@ -12,10 +12,8 @@ Status: **G3 NOT approved.** Implementation must not start. Items below need the
 | OI-ENG-06 | Password/lockout/session policy (DEC-15) | min 10 chars; 5 failures → 15 min delay; 30 min idle, 12 h absolute | F-01 |
 | OI-ENG-07 | Page-load measurement conditions to agree as acceptance (NFR-PERF-04) | Plan §1 in `03` | F-16 |
 
-## Spikes required before G4 (short, free, time-boxed)
-1. Arabic labels in self-hosted vector tiles with MapLibre (RTL text) and tile file size for the Kingdom.
-2. 10,000-point map payload and clustering behaviour on a mid-range phone.
-3. Proximity and boundary query timings on PostGIS with the 10k and 100k datasets.
+## Spikes (not executed)
+Three short experiments are still recommended before G4: (1) Arabic labels and tile size with self-hosted vector tiles, (2) 10,000-point map on a mid-range phone, (3) PostGIS 10 m proximity and boundary timings, including an explicit rounding rule at exactly 10.0 m. Nothing is measured yet; all performance targets are unproven.
 
 ## Three states (never merged)
 | State | Status |
