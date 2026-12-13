@@ -23,8 +23,9 @@
 | DEC-18 | Location must be inside Saudi Arabia borders; saving outside is rejected; boundary source/verification in the Technical Specification. | OI-04 |
 | DEC-19 | Gregorian, DD/MM/YYYY, Asia/Riyadh; Arabic default, switchable to English; digit style in Product Design. | OI-16 |
 | DEC-20 | Performance approved: page load ≤ 3 s; search/filter ≤ 2 s; 50 accounts / 10,000 assets initial (not a maximum; not 50 concurrent); document test environment; scalability study in engineering. | NFR |
+| DEC-21 | Proposed defaults for OI-05, 06, 07, 08, 10, 11, 12, 13, 14, 15, 17, 18 adopted as the working specification on the project owner's instruction; still subject to client confirmation within Gate G1. | Owner |
 
-## Open items — resolved ones point to their decision; the rest await client confirmation (default applies if no objection)
+## Open items — resolved ones point to their decision; the rest use their proposed default (DEC-21), pending client confirmation at G1
 | ID | Item | Proposed default | Owner |
 |---|---|---|---|
 | OI-01 | Password policy, lockout, session timeout, self password change. | **Resolved → DEC-15 (values: engineering study)** | Engineering |

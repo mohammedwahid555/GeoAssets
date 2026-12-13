@@ -5,13 +5,13 @@
 ## Summary of the proposed final specification
 - **Product:** GeoAssets — bilingual (Arabic default / English) responsive web app to inventory field assets in Saudi Arabia.
 - **Roles:** Admin (full), Viewer (read-only, incl. read-only dashboard). Username + case-sensitive password; Admin-managed accounts; users are never deleted, only deactivated; ≥ 1 active Admin always.
-- **Counts:** 36 functional requirements · 17 business rules · 23 non-functional requirements · 20 decisions · 12 remaining open items · 12 future enhancements.
+- **Counts:** 36 functional requirements · 17 business rules · 23 non-functional requirements · 21 decisions · 12 remaining open items · 12 future enhancements.
 - **Key rules:** auto unique immutable asset number · soft delete hidden everywhere · ≤ 10 m same-category proximity warning on create, location change and category change (warning only) · locations must be inside Saudi Arabia · category in use cannot be deleted · one optional JPG/PNG image ≤ 5 MB · Gregorian DD/MM/YYYY, Asia/Riyadh.
 - **Approved performance targets:** page load ≤ 3 s, search/filter ≤ 2 s; 50 accounts / 10,000 assets initial (not a maximum; not 50 concurrent users); test environment and conditions to be documented; scalability study in engineering.
 - **Out of scope:** SSO, status history, restore UI, offline, import/export, reports, address fields, field role, production/compliance, self-service password change/recovery.
 - **Deliberately not decided:** technology, architecture, map provider, boundary-check method, password strength/lockout values, image storage (Phase 3). Digit style → Phase 2 (Product Design).
 
-## Remaining open items — please confirm or amend (the default applies if no objection)
+## Remaining open items — proposed defaults adopted (DEC-21); client may confirm or amend at G1
 | ID | Question | Proposed default |
 |---|---|---|
 | OI-05 | Search fields and matching? | Partial match on name, asset number, notes; filters by category and status; Arabic variants tolerated. |

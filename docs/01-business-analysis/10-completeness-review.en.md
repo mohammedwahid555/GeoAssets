@@ -1,6 +1,6 @@
 # 10 — Completeness Review & Traceability
 
-Result: **PASS** after round 2 (client decisions DEC-14…DEC-20 applied). Resolved: OI-01, 02, 03, 04, 09, 16. **12 open items remain** (OI-05, 06, 07, 08, 10, 11, 12, 13, 14, 15, 17, 18) with proposed defaults, listed for confirmation in `11`.
+Result: **PASS** after round 2 (client decisions DEC-14…DEC-20 applied). Resolved: OI-01, 02, 03, 04, 09, 16. **12 items use adopted defaults (DEC-21)** (OI-05, 06, 07, 08, 10, 11, 12, 13, 14, 15, 17, 18) with proposed defaults, listed for confirmation in `11`.
 
 ## Brief → Requirements
 | Brief item | Covered by |
