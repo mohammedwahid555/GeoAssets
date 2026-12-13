@@ -1,35 +1,36 @@
-# AI-Assisted Delivery Workflow / دورة العمل
+# Delivery Workflow / دورة العمل
 
-Defined by the client: **BA → Design → Engineering Planning → Implementation → QA → Release & Deployment**, with client approval at every phase. / الدورة المعتمدة من العميل، باعتماد العميل عند كل مرحلة.
+Client-defined: **BA → Product Design → Engineering Planning & Technical Specification → Implementation → QA → Release & Deployment**. Gate configuration (hard/soft) lives in `project/PROJECT.md`; tracking rules in `PROJECT-TRACKING.md`; AI method in `AI-METHODOLOGY.md`.
 
-## Phases and gates
-| # | Phase | Main outputs | Gate (client approves) |
-|---|---|---|---|
-| 1 | **Business Analysis (BA)** | Scope, roles, FR/BR/NFR, flows, glossary, decisions, open items, future enhancements, completeness review, approval package | G1 |
-| 2 | **Product Design** | UX flows, information architecture, wireframes/screens (AR-RTL + EN-LTR, desktop + mobile), map UX, status visual language, content/messages, digit-style decision (DEC-19) | G2 |
-| 3 | **Engineering Planning & Technical Specification** | Technology comparison + recommendation (maps/geo, boundary check, DB, stack, auth & lockout policy, image storage, hosting), architecture, data model, API outline, security design, performance test plan & scalability study, test strategy, delivery plan | G3 |
-| 4 | **Implementation** | Code, seed/test data, automated tests, technical docs | G4 (per milestone) |
-| 5 | **QA** | Test plan/results vs acceptance criteria, performance test report (documented environment), defect log | G5 |
-| 6 | **Release & Deployment** | Release notes, deployment guide, user guide, demo/test environment handover | G6 |
+## Transition rules (corrected, DEC-31)
+| From → To | Rule |
+|---|---|
+| BA → Product Design | **Mandatory** human approval of BA (G1). |
+| Product Design → Engineering Planning | **Not blocked by design approval**: Engineering Planning may start once the design is submitted. Design approval (G2) is still tracked, and per-feature design approval is needed before that feature is implemented (OI-19, proposed). |
+| Engineering Planning → Implementation | **Mandatory** human approval of Engineering Planning & Technical Specification (G3). |
+| Implementation → QA → Release | Gates G4 (per milestone), G5, G6 — each needs explicit approval. |
 
-**Rules**
-- A phase starts only after the previous gate is **explicitly approved** and recorded in `phase-status.md`.
-- Client answers to questions approve **only the specific decisions** (recorded as `DEC-NN`); they are **not** phase approval.
-- No Product Design before G1 · no Engineering Planning before G2 · no Implementation before G3.
+## Phases
+| # | Phase | Main outputs |
+|---|---|---|
+| 1 | Business Analysis | Scope, roles, FR/BR/NFR, decisions, open items, feature inventory, acceptance criteria, completeness review, approval package |
+| 2 | Product Design | UX flows, screens (AR-RTL/EN-LTR, desktop/mobile), map UX, status visual language, content, digit style; traceable to features/AC |
+| 3 | Engineering Planning & Technical Specification | Technology comparison + recommendation, architecture, data model, API, security (incl. password/lockout policy, KSA boundary check), performance plan + documented test environment, scalability study, test strategy, tasks, delivery plan |
+| 4 | Implementation | Code, test data (10,000 assets), automated tests |
+| 5 | QA | Test results vs acceptance criteria, performance report, defects |
+| 6 | Release & Deployment | Release notes, deployment & user guides, environment handover |
 
-## Per-phase loop (AI-assisted)
-1. **Ingest** client input → decisions (`DEC-NN`) and open items (`OI-NN`).
-2. **Draft** using the matching skill.
-3. **Self-review** with `ba-requirements-review` (or the phase's review checklist): completeness, ambiguity, traceability, AR/EN parity.
-4. **Gate check** with `phase-gate-check`.
-5. **Submit** the approval package → client review → feedback returns to step 1.
-6. **Record** approval in `phase-status.md` and tag the repo (`phase-1-approved`, …).
+## The three distinct states of every phase
+1. **Document review** — automated checks (`tools/check-docs.js`) + review findings.
+2. **Business-decision completeness** — no open item awaiting the client.
+3. **Human approval** — explicit, recorded in `phase-status.md` by a human.
+A PASS in (1) or completeness in (2) never implies (3). Client answers to questions approve only those decisions (`DEC-NN`).
+
+## Per-phase loop
+Ingest client input → draft (skills) → automated checks → review → submit approval package → feedback loop → human approval recorded → baseline tag (`phase-N-approved`).
 
 ## Roles
-Client: answers and approves gates. AI assistant: drafts, reviews, proposes defaults with justification; never self-approves or skips a gate. Repo owner: controls commits/pushes.
+Client approves gates, changes of business scope and feature acceptance. Owner controls merges/pushes and closes gate issues. AI drafts, reviews, analyses impact, measures; never self-approves.
 
 ## Change control
-After a gate is approved, changes to approved documents are logged in `phase-status.md` (what, why, impact, approval).
-
-## Repo conventions
-Docs under `docs/<NN-phase>/` (`01-business-analysis`, `02-product-design`, `03-engineering-planning`); AI assets under `.claude/`; templates in `templates/`. Commits: `docs(ba): …`, `docs(design): …`, `chore(ai): …`.
+After approval, any change = Change Request with impact analysis (`PROJECT-TRACKING.md` §6), logged in `phase-status.md`.

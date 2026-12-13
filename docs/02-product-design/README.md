@@ -1,6 +1,6 @@
-# Phase 2 — Product Design (NOT STARTED)
+# Phase 2 — Product Design (NOT STARTED, blocked by G1)
 
-Blocked until Gate G1 (BA approval) is recorded in `../00-workflow/phase-status.md`.
+Start condition: G1 (BA) approved by a human. Design approval (G2) is tracked but does not block Engineering Planning (DEC-31); per-feature design approval before implementation is proposed (OI-19).
 
 ## Expected outputs
 - UX flows and information architecture for Admin and Viewer (from BA `06`).

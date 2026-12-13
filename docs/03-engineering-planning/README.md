@@ -1,15 +1,11 @@
 # Phase 3 — Engineering Planning & Technical Specification (NOT STARTED)
 
-Blocked until Gate G2 (Product Design approval) is recorded in `../00-workflow/phase-status.md`.
+Start condition: G1 (BA) approved by a human **and** Product Design submitted. Design *approval* is not required to start (DEC-31). Implementation requires approval of this phase (G3, hard).
 
 ## Expected outputs
-1. Technology study with comparison + recommendation (skill `engineering-planning-study`):
-   - Map provider & geo tech for Saudi Arabia (coverage, licensing, cost, Arabic labels, clustering); **no paid service without prior approval**.
-   - Geographic boundary source and verification method for "inside KSA only" (DEC-18).
-   - Backend/frontend stack, database (spatial support for the 10 m proximity query), image storage/protection/processing (JPG/PNG ≤ 5 MB), hosting for a demo/test environment.
-   - Authentication: password strength, failed-login handling, lockout, session policy — with justification (DEC-15); "effective on next protected request" mechanism (DEC-16).
-2. Architecture, data model, API outline, security design (server-side RBAC, technical/security logging).
-3. i18n/RTL and date handling (DD/MM/YYYY, Asia/Riyadh).
-4. Performance plan: targets page load ≤ 3 s, search/filter ≤ 2 s; documented test environment/conditions; scalability study beyond 10,000 assets / 50 accounts (DEC-20).
-5. Test strategy, seed-data plan, delivery plan and milestones.
-6. Resolution of open items tagged Engineering in BA `08`.
+1. Technology study with comparison + recommendation (skill `solution-study`): maps/geo provider for Saudi Arabia (no paid service without approval), KSA boundary source & verification (DEC-18), stack, database (spatial support for the 10 m proximity query), image storage/protection/processing, hosting for demo/test.
+2. Authentication: password strength, failed-login handling, lockout, session policy with justification (DEC-15); "effective on next protected request" mechanism (DEC-16); secure creation of the first Admin (DEC-24).
+3. Concurrent-edit handling study with recommendation (DEC-24) — not a pre-approved business requirement.
+4. Architecture, data model, API outline, security design (server-side RBAC, technical/security logging), i18n/RTL and date handling.
+5. Performance plan: page load ≤ 3 s, search/filter ≤ 2 s; **documented test environment and conditions**; scalability study beyond 10,000 assets (DEC-20).
+6. Test strategy (test cases derived from `13-acceptance-criteria.md`), test-data plan (10,000 assets, DEC-27), tasks per feature, delivery plan, GitHub setup (Projects, Actions).

@@ -12,8 +12,8 @@
 | Admin / Viewer | The two roles. |
 
 ## Entities (conceptual)
-**Asset:** asset number (auto, unique, immutable) · name · category · status · location (single point, lat/long) · image (0..1) · notes · registration date · deleted flag.
+**Asset:** asset number (auto, unique, immutable) · name (≤100) · category · status · location (single point, lat/long) · image (0..1) · notes (≤1,000) · registration date · deleted flag.
 **Category:** name (AR) · name (EN) — unique; cannot be deleted while any asset references it.
-**User:** username (unique) · display name · role · active flag · password (protected).
+**User:** username (unique, case-insensitive) · display name · role · active flag · password (protected).
 
 Relations: Category 1—* Asset. Roles per user: exactly one.

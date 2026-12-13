@@ -23,29 +23,43 @@
 | DEC-18 | Location must be inside Saudi Arabia borders; saving outside is rejected; boundary source/verification in the Technical Specification. | OI-04 |
 | DEC-19 | Gregorian, DD/MM/YYYY, Asia/Riyadh; Arabic default, switchable to English; digit style in Product Design. | OI-16 |
 | DEC-20 | Performance approved: page load ≤ 3 s; search/filter ≤ 2 s; 50 accounts / 10,000 assets initial (not a maximum; not 50 concurrent); document test environment; scalability study in engineering. | NFR |
-| DEC-21 | Proposed defaults for OI-05, 06, 07, 08, 10, 11, 12, 13, 14, 15, 17, 18 adopted as the working specification on the project owner's instruction; still subject to client confirmation within Gate G1. | Owner |
+| DEC-21 | Search by asset name and asset number only (notes are not searched); filters: category, status, registration-date range; the same search and filters apply to list and map. | OI-05 |
+| DEC-22 | Category names in Arabic and English mandatory and unique per language; asset name and notes are single fields accepting any language without auto-translation; mandatory on create: name, category, status, location (image, notes optional); image of a soft-deleted asset is retained but not exposed to users. | OI-06, 07, 08, 12, 13 |
+| DEC-23 | Support the latest stable versions of Chrome, Edge, Safari and Firefox. | OI-10 |
+| DEC-24 | Concurrent-edit handling and secure creation of the first Admin are studied in Engineering Planning with a recommendation; no extra behavior is an approved business requirement in advance. | OI-11, 14 |
+| DEC-25 | Assets listed newest to oldest with pagination; display details decided in Product Design. | OI-15 |
+| DEC-26 | Using the device GPS location is optional; the asset location can be selected and adjusted on the map without the user being physically at the location. | OI-17 |
+| DEC-27 | Test data covers the initial target volume of 10,000 assets. | OI-18 |
+| DEC-28 | Asset name ≤ 100 characters; notes ≤ 1,000 characters. | Round 3 |
+| DEC-29 | Username is case-insensitive and cannot be duplicated regardless of letter case (password stays case-sensitive). | Round 3 |
+| DEC-30 | Arabic search is supported with documented normalization rules (BR-20). | Round 3 |
+| DEC-31 | Workflow transitions: BA approval is mandatory before Product Design; Engineering Planning may start from Product Design without waiting for design approval; Engineering Planning & Technical Specification approval is mandatory before Implementation. Document-review success, business-decision completeness and actual human approval are three distinct states. | Round 3 |
 
-## Open items — resolved ones point to their decision; the rest use their proposed default (DEC-21), pending client confirmation at G1
+## Open items — all earlier items are resolved by client decisions; new items from round 3 await confirmation
 | ID | Item | Proposed default | Owner |
 |---|---|---|---|
 | OI-01 | Password policy, lockout, session timeout, self password change. | **Resolved → DEC-15 (values: engineering study)** | Engineering |
 | OI-02 | Users: deactivate vs delete; last-admin protection. | **Resolved → DEC-16** | — |
 | OI-03 | Proximity check when editing/moving an asset. | **Resolved → DEC-17** | — |
 | OI-04 | Coordinates outside Saudi Arabia. | **Resolved → DEC-18 (boundary method: Technical Specification)** | Engineering |
-| OI-05 | Search fields and behavior. | Partial match on name, asset number, notes; filters: category, status. | Client |
-| OI-06 | Category names language. | Both AR and EN required. | Client |
-| OI-07 | Language of asset names/notes. | Single free text as entered. | Client |
-| OI-08 | Mandatory fields. | name, category, status, location. | Client |
+| OI-05 | Search fields and behavior. | **Resolved → DEC-21** | — |
+| OI-06 | Category names language. | **Resolved → DEC-22** | — |
+| OI-07 | Language of asset names/notes. | **Resolved → DEC-22** | — |
+| OI-08 | Mandatory fields. | **Resolved → DEC-22** | — |
 | OI-09 | Viewer access to dashboard. | **Resolved → DEC-14** | — |
-| OI-10 | Supported browsers. | Latest two versions of Chrome, Edge, Safari, Firefox. | Client |
-| OI-11 | Concurrent edits of same asset. | Detect and warn the second editor (approach in engineering). | Engineering |
-| OI-12 | Category name uniqueness. | Unique per language. | Client |
-| OI-13 | Image of a soft-deleted asset. | Retained, inaccessible. | Engineering |
-| OI-14 | First Admin bootstrap. | Created via initial setup/seed. | Engineering |
-| OI-15 | List sorting/pagination. | Newest registration first; paged. | Client |
+| OI-10 | Supported browsers. | **Resolved → DEC-23** | — |
+| OI-11 | Concurrent edits of same asset. | **Resolved → DEC-24 (study in Engineering Planning)** | — |
+| OI-12 | Category name uniqueness. | **Resolved → DEC-22** | — |
+| OI-13 | Image of a soft-deleted asset. | **Resolved → DEC-22** | — |
+| OI-14 | First Admin bootstrap. | **Resolved → DEC-24 (secure method in Engineering Planning)** | — |
+| OI-15 | List sorting/pagination. | **Resolved → DEC-25** | — |
 | OI-16 | Dates/digits format. | **Resolved → DEC-19** | Product Design (digits) |
-| OI-17 | "Use my current location" button on mobile. | Allowed as convenience; user can adjust the point. | Client |
-| OI-18 | Seed data volume and content. | Several hundred–10,000 synthetic assets across 3+ categories near KSA cities. | Engineering |
+| OI-17 | "Use my current location" button on mobile. | **Resolved → DEC-26** | — |
+| OI-18 | Seed data volume and content. | **Resolved → DEC-27** | — |
+| OI-19 | Must a feature's UI design be approved (or accepted with changes) before that feature is implemented? | Yes, per feature; Engineering Planning may still proceed without design approval (DEC-31). | Client |
+| OI-20 | Confirm Arabic search normalization details in BR-20 (alef forms, ya/alef-maqsura, ta-marbuta/ha, diacritics, tatweel, digit forms, term matching). | As written in BR-20. | Client |
+| OI-21 | Registration-date range filter semantics. | Inclusive of both days; calendar days in Asia/Riyadh; either bound optional. | Client |
+| OI-22 | Documentation language policy (dual full copies vs single source + generated translation) — see `docs/00-workflow/AI-METHODOLOGY.md` §6. | Keep dual copies for the sign-off set until the client decides. | Client |
 
 ## Risks
 | ID | Risk | Mitigation |

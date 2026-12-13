@@ -1,6 +1,6 @@
 # 10 — Completeness Review & Traceability
 
-Result: **PASS** after round 2 (client decisions DEC-14…DEC-20 applied). Resolved: OI-01, 02, 03, 04, 09, 16. **12 items use adopted defaults (DEC-21)** (OI-05, 06, 07, 08, 10, 11, 12, 13, 14, 15, 17, 18) with proposed defaults, listed for confirmation in `11`.
+Result (round 3): **Document completeness review: PASS** (automated checks in `tools/check-docs.js`) · **Business decisions: complete** for all items raised so far; new items OI-19…OI-22 need confirmation · **Human approval of BA (G1): NOT given.** These are three distinct states (DEC-31).
 
 ## Brief → Requirements
 | Brief item | Covered by |
@@ -28,8 +28,10 @@ Q1→DEC-01: FR-AUTH-01..03, FR-USR-* · Q2→BR-01, FR-AST-02 · Q3→BR-02, FR
 
 Round 2: DEC-14→FR-DSH-01..04 · DEC-15→FR-AUTH-01, FR-USR-04, BR-08, NFR-SEC-03 · DEC-16→FR-USR-03, 05..07, BR-13..16 · DEC-17→FR-MAP-06, BR-03 · DEC-18→FR-MAP-08, BR-10 · DEC-19→NFR-I18N-01, BR-17 · DEC-20→NFR-PERF-01..04.
 
+Round 3: DEC-21→FR-AST-06, FR-MAP-05, BR-20..22 · DEC-22→FR-CAT-01, FR-CAT-04, BR-04, BR-05, BR-11 · DEC-23→NFR-BRW-01 · DEC-24→engineering items · DEC-25→FR-AST-06, BR-22 · DEC-26→FR-MAP-09 · DEC-27→NFR-DATA-02 · DEC-28→FR-AST-10, BR-18 · DEC-29→FR-USR-01, BR-19 · DEC-30→BR-20, NFR-I18N-03 · DEC-31→workflow. Traceability to features: `12-feature-inventory`; to acceptance scenarios: `13-acceptance-criteria`.
+
 ## Gaps found by analysis (raised as open items)
-Remaining open items: search semantics (OI-05), bilingual data (OI-06/07), mandatory fields (OI-08), browsers (OI-10), concurrency (OI-11), uniqueness (OI-12), deleted image (OI-13), bootstrap (OI-14), sorting (OI-15), device location (OI-17), seed data (OI-18).
+All earlier open items are resolved. New: OI-19 (design approval before implementing a feature), OI-20 (Arabic normalization details), OI-21 (date-range semantics), OI-22 (documentation language policy).
 
 ## Contradiction check
 Soft-deleted assets are hidden everywhere (BR-02) yet still block category deletion (BR-04) — consistent, intentional; the UI message must not reveal hidden asset details. No other conflicts found.

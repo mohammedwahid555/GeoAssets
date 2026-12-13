@@ -7,7 +7,7 @@ Bilingual (AR/EN) web app to inventory field assets (street lights, trees, signa
 ## Project status / حالة المشروع
 | Phase | Status |
 |---|---|
-| 1. Business Analysis | **Round 2 submitted — pending client approval** |
+| 1. Business Analysis | Documents complete (review PASS) — **awaiting human approval (G1)** |
 | 2. Product Design | Not started (blocked by G1) |
 | 3. Engineering Planning & Technical Specification | Not started |
 | 4. Implementation | Not started |
@@ -20,9 +20,12 @@ Bilingual (AR/EN) web app to inventory field assets (street lights, trees, signa
 - Workflow & gates: [docs/00-workflow/WORKFLOW.md](docs/00-workflow/WORKFLOW.md) · [phase-status](docs/00-workflow/phase-status.md)
 - Business Analysis (`.en.md` / `.ar.md`): [docs/01-business-analysis/](docs/01-business-analysis/)
   - 01 Overview · 02 Roles · 03 Functional reqs · 04 Business rules · 05 NFR · 06 Stories & flows · 07 Data glossary · 08 Decisions/Risks/Open items · 09 Future enhancements · 10 Completeness review · **11 Approval package**
+- Method: [WORKFLOW](docs/00-workflow/WORKFLOW.md) · [PROJECT-TRACKING](docs/00-workflow/PROJECT-TRACKING.md) · [AI-METHODOLOGY](docs/00-workflow/AI-METHODOLOGY.md) · [time & efficiency log](docs/00-workflow/time-and-efficiency-log.md)
+- Features & acceptance: [12-feature-inventory](docs/01-business-analysis/12-feature-inventory.md) · [13-acceptance-criteria](docs/01-business-analysis/13-acceptance-criteria.md)
+- Checks: `node tools/check-docs.js` (+ `--selftest`)
 - Product Design placeholder: [docs/02-product-design/](docs/02-product-design/README.md)
 - Engineering Planning placeholder: [docs/03-engineering-planning/](docs/03-engineering-planning/README.md)
-- AI assets: [CLAUDE.md](CLAUDE.md) · [.claude/skills/](.claude/skills/) · [templates/](templates/)
+- AI assets: [CLAUDE.md](CLAUDE.md) · [project/PROJECT.md](project/PROJECT.md) · [.claude/skills/](.claude/skills/) · [templates/](templates/)
 
 ## Start here / ابدأ من هنا
 Read **[11-ba-approval-package.ar.md](docs/01-business-analysis/11-ba-approval-package.ar.md)** (or `.en.md`).

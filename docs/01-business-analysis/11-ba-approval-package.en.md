@@ -1,45 +1,34 @@
-# 11 — Business Analysis Approval Package (Round 2)
+# 11 — Business Analysis Approval Package (Round 3)
 
-**Status: Submitted — pending client approval (Gate G1).** The client approved specific decisions (DEC-14…DEC-20) — these are applied; the BA phase as a whole is **not** approved yet.
+**Status: Submitted — pending client approval (Gate G1).** Round 3 applies the client's confirmations and additions. The BA phase as a whole is **not** approved. Three separate states (DEC-31): document review **PASS** · business decisions **complete** except OI-19…OI-22 · human approval **pending**.
 
-## Summary of the proposed final specification
-- **Product:** GeoAssets — bilingual (Arabic default / English) responsive web app to inventory field assets in Saudi Arabia.
-- **Roles:** Admin (full), Viewer (read-only, incl. read-only dashboard). Username + case-sensitive password; Admin-managed accounts; users are never deleted, only deactivated; ≥ 1 active Admin always.
-- **Counts:** 36 functional requirements · 17 business rules · 23 non-functional requirements · 21 decisions · 12 remaining open items · 12 future enhancements.
-- **Key rules:** auto unique immutable asset number · soft delete hidden everywhere · ≤ 10 m same-category proximity warning on create, location change and category change (warning only) · locations must be inside Saudi Arabia · category in use cannot be deleted · one optional JPG/PNG image ≤ 5 MB · Gregorian DD/MM/YYYY, Asia/Riyadh.
-- **Approved performance targets:** page load ≤ 3 s, search/filter ≤ 2 s; 50 accounts / 10,000 assets initial (not a maximum; not 50 concurrent users); test environment and conditions to be documented; scalability study in engineering.
-- **Out of scope:** SSO, status history, restore UI, offline, import/export, reports, address fields, field role, production/compliance, self-service password change/recovery.
-- **Deliberately not decided:** technology, architecture, map provider, boundary-check method, password strength/lockout values, image storage (Phase 3). Digit style → Phase 2 (Product Design).
+## What changed in round 3
+- Client answers applied: OI-05…OI-18 resolved (DEC-21…DEC-27). Notably: search by **name and asset number only** (notes are not searched) with category/status/registration-date-range filters, identical on list and map.
+- Added: field limits (name ≤ 100, notes ≤ 1,000), case-insensitive unique usernames, Arabic search rules with normalization (BR-20), date-range and ordering rules (BR-21, BR-22), optional GPS (FR-MAP-09), field validation (FR-AST-10).
+- New: **Feature Inventory** (`12`, 17 features with FR/BR/NFR/AC mapping, completion conditions, stage tracker) and **Acceptance Criteria** (`13`, 130 Given/When/Then scenarios covering success, failure and exceptions).
+- New methodology: `docs/00-workflow/PROJECT-TRACKING.md` (lifecycles, traceability, Definition of Done, reopen/verify, progress, change impact, GitHub usage) and `AI-METHODOLOGY.md` (reusable kit, skill coverage, practical verification, reuse of known practices, automation, dual-language cost analysis) · generic Skills + project profile · time log.
+- Workflow corrected: BA approval mandatory before Design; Engineering Planning may start from submitted Design; Engineering Planning & Technical Specification approval mandatory before Implementation.
+- Automated checks: `node tools/check-docs.js` (clean; self-test detects 6/6 seeded defects).
 
-## Remaining open items — proposed defaults adopted (DEC-21); client may confirm or amend at G1
+## Counts
+38 functional requirements · 22 business rules · 23 non-functional requirements · 31 decisions · 17 features · 130 acceptance scenarios · 4 open items · 12 future enhancements.
+
+## Items needing the client's decision
 | ID | Question | Proposed default |
 |---|---|---|
-| OI-05 | Search fields and matching? | Partial match on name, asset number, notes; filters by category and status; Arabic variants tolerated. |
-| OI-06 | Category names language? | Both Arabic and English required. |
-| OI-07 | Language of asset name/notes? | Single free text as entered; no auto-translation. |
-| OI-08 | Mandatory fields on create? | Name, category, status, location (image and notes optional). |
-| OI-10 | Supported browsers? | Latest two versions of Chrome, Edge, Safari, Firefox. |
-| OI-11 | Two admins editing the same asset? | Detect and warn the second editor (technique in Phase 3). |
-| OI-12 | Category name uniqueness? | Unique per language. |
-| OI-13 | Image of a soft-deleted asset? | Retained, not accessible. |
-| OI-14 | How is the first Admin created? | Via initial setup/seed data. |
-| OI-15 | List sorting and paging? | Newest registration first; paged. |
-| OI-17 | "Use my current location" on mobile when picking a point? | Allowed as a convenience; the point stays adjustable. |
-| OI-18 | Seed/test data? | Several hundred to 10,000 synthetic assets in 3+ categories near Saudi cities. |
-
-## Decisions requested
-1. Approve BA documents `01`–`10` (Gate G1).
-2. Confirm/amend the 12 open items above.
-3. Authorize starting **Phase 2 — Product Design** (no Engineering Planning or Implementation until their gates).
+| OI-19 | Must a feature's UI design be approved (or accepted with changes) before that feature is implemented? | Yes, per feature (Engineering Planning is not blocked) |
+| OI-20 | Confirm the Arabic normalization rules in BR-20 (alef forms, ي/ى, ه/ة, diacritics, tatweel, digit forms, all-terms matching) | As written |
+| OI-21 | Registration-date range semantics | Inclusive, calendar days in Asia/Riyadh, either bound optional |
+| OI-22 | Documentation language policy (dual full copies vs single source + Arabic generated at each gate for the sign-off set) | Keep dual copies for the sign-off set until decided; recommendation and numbers in `AI-METHODOLOGY.md` §6 |
 
 ## Sign-off checklist
-- [ ] Scope (in/out)
-- [ ] Roles & permissions
-- [ ] Functional requirements
-- [ ] Business rules
+- [ ] Scope, roles and permissions
+- [ ] Functional requirements and business rules (incl. round-3 additions)
 - [ ] Non-functional requirements
-- [ ] Open-item defaults confirmed/amended
+- [ ] Feature inventory (`12`) and acceptance criteria (`13`)
+- [ ] Tracking & AI methodology (`docs/00-workflow`)
+- [ ] OI-19…OI-22 answered
 - [ ] Future enhancements acknowledged
-- [ ] Phase 2 (Product Design) authorized
+- [ ] Authorization to start Product Design
 
 Approved by: __________ Date: __________

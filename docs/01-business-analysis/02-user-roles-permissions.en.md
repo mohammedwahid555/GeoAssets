@@ -16,4 +16,4 @@ Source: Brief "Users", Q&A#1, general clarifications. Authorization must be enfo
 | Manage user accounts (create, edit, role, deactivate, reset password) | ✔ | ✘ |
 | Change own password / password recovery | ✘ | ✘ *(not required — DEC-15)* |
 
-Rules: one role per account · an Admin cannot disable own account or change own role · at least one active Admin always exists (BR-13..16) · no self-registration · accounts exist only if created by an Admin · field data-entry role is a future enhancement (FE-08).
+Rules: usernames are case-insensitive and unique · one role per account · an Admin cannot disable own account or change own role · at least one active Admin always exists (BR-13..16) · no self-registration · accounts exist only if created by an Admin · field data-entry role is a future enhancement (FE-08).

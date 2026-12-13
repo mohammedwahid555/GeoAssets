@@ -10,7 +10,7 @@
 | US-05 | As an Admin, I edit or delete an asset. | FR-AST-04/05 |
 | US-06 | As an Admin, I manage categories. | FR-CAT-01..04 |
 | US-07 | As any user, I browse assets on the map, color-coded by status, and open details. | FR-MAP-02..04 |
-| US-08 | As any user, I search and filter assets in list and map. | FR-AST-06, FR-MAP-05 |
+| US-08 | As any user, I search by name or asset number and filter by category, status and registration date, in the list and on the map. | FR-AST-06, FR-MAP-05 |
 | US-09 | As any user, I view totals by category and status (read-only). | FR-DSH-01..04 |
 | US-10 | As any user, I use the system in Arabic or English on my phone or PC. | NFR-I18N, NFR-UX |
 
