@@ -1,4 +1,4 @@
-# Phase 3 — Engineering Planning & Technical Specification (NOT STARTED)
+# Phase 3 — Engineering Planning & Technical Specification (DRAFT in progress; G3 not approved)
 
 Start condition: G1 approved ✔ (2026-12-13) **and** Product Design submitted; runs in parallel with the visual review (DEC-36). Implementation requires explicit approval of this phase (G3, hard).
 
