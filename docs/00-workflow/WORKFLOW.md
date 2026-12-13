@@ -6,7 +6,7 @@ Client-defined: **BA → Product Design → Engineering Planning & Technical Spe
 | From → To | Rule |
 |---|---|
 | BA → Product Design | **Mandatory** human approval of BA (G1). |
-| Product Design → Engineering Planning | **Not blocked by design approval**: Engineering Planning may start once the design is submitted. Design approval (G2) is still tracked, and per-feature design approval is needed before that feature is implemented (OI-19, proposed). |
+| Product Design → Engineering Planning | **Not blocked by design approval**: Engineering Planning may start once the design is submitted and runs in parallel with the visual review. The agreed design is preserved; substantial deviations are presented for review (DEC-32) — no separate per-feature human approval. |
 | Engineering Planning → Implementation | **Mandatory** human approval of Engineering Planning & Technical Specification (G3). |
 | Implementation → QA → Release | Gates G4 (per milestone), G5, G6 — each needs explicit approval. |
 

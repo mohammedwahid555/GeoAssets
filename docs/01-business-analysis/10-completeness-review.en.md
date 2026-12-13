@@ -1,6 +1,6 @@
 # 10 — Completeness Review & Traceability
 
-Result (round 3): **Document completeness review: PASS** (automated checks in `tools/check-docs.js`) · **Business decisions: complete** for all items raised so far; new items OI-19…OI-22 need confirmation · **Human approval of BA (G1): NOT given.** These are three distinct states (DEC-31).
+Result (round 3): **Document completeness review: PASS** (automated checks in `tools/check-docs.js`) · **Business decisions: complete** (OI-19…OI-22 resolved by DEC-32…DEC-35) · **Human approval of BA (G1): GIVEN by the client on 2026-12-13 (DEC-36).** The three states stay distinct (DEC-31).
 
 ## Brief → Requirements
 | Brief item | Covered by |
@@ -31,7 +31,7 @@ Round 2: DEC-14→FR-DSH-01..04 · DEC-15→FR-AUTH-01, FR-USR-04, BR-08, NFR-SE
 Round 3: DEC-21→FR-AST-06, FR-MAP-05, BR-20..22 · DEC-22→FR-CAT-01, FR-CAT-04, BR-04, BR-05, BR-11 · DEC-23→NFR-BRW-01 · DEC-24→engineering items · DEC-25→FR-AST-06, BR-22 · DEC-26→FR-MAP-09 · DEC-27→NFR-DATA-02 · DEC-28→FR-AST-10, BR-18 · DEC-29→FR-USR-01, BR-19 · DEC-30→BR-20, NFR-I18N-03 · DEC-31→workflow. Traceability to features: `12-feature-inventory`; to acceptance scenarios: `13-acceptance-criteria`.
 
 ## Gaps found by analysis (raised as open items)
-All earlier open items are resolved. New: OI-19 (design approval before implementing a feature), OI-20 (Arabic normalization details), OI-21 (date-range semantics), OI-22 (documentation language policy).
+All open items are resolved (OI-19 → DEC-32, OI-20 → DEC-33, OI-21 → DEC-34, OI-22 → DEC-35).
 
 ## Contradiction check
 Soft-deleted assets are hidden everywhere (BR-02) yet still block category deletion (BR-04) — consistent, intentional; the UI message must not reveal hidden asset details. No other conflicts found.

@@ -5,7 +5,7 @@
 | Name | GeoAssets — geographic asset management web app (Saudi Arabia) |
 | Client approval model | Explicit human approval per gate; client answers approve only the specific decisions (`DEC-NN`) |
 | Languages | Arabic (default, RTL) and English (LTR) |
-| Documentation language policy | Dual AR/EN for the sign-off set (`01`–`05`, `08`, `11`); single-source for `12`, `13`, tracking & tooling; final policy pending OI-22 |
+| Documentation language policy | **Single Source of Truth** (DEC-35): one reference source per document, language chosen by output type and audience; translation produced only when needed for review/approval. BA baseline (G1) keeps its AR/EN pairs as a frozen snapshot — English is the source for future edits; Arabic is regenerated on demand. Design: English source docs + bilingual UI strings; client-facing summaries in Arabic. |
 | ID areas | AUTH, USR, AST, CAT, MAP, DSH (FR) · I18N, UX, PERF, SEC, DATA, GEO, COST, ENV, BRW (NFR) |
 | Constraints | No paid services without prior client approval · no technology decided before Engineering Planning · demo/test environment only |
 | Docs | `docs/01-business-analysis`, `docs/02-product-design`, `docs/03-engineering-planning` · status in `docs/00-workflow/phase-status.md` |
@@ -13,10 +13,10 @@
 ## Phases and gates
 | # | Phase | Starts when | Gate | Gate type |
 |---|---|---|---|---|
-| 1 | Business Analysis | project start | G1 | **Hard** — human approval required before Product Design |
-| 2 | Product Design | G1 approved | G2 | **Soft** — design approval is tracked, but Engineering Planning may start once the design is submitted |
+| 1 | Business Analysis | project start | G1 | **Hard** — **APPROVED 2026-12-13** (DEC-36) |
+| 2 | Product Design | G1 approved ✔ | G2 | **Soft** — design approval tracked; Engineering Planning may start once the design is submitted and runs in parallel with the visual review |
 | 3 | Engineering Planning & Technical Specification | G1 approved and Product Design submitted | G3 | **Hard** — human approval required before Implementation |
-| 4 | Implementation | G3 approved (and, per feature, its design approved or accepted with changes — OI-19) | G4 per milestone | Hard per milestone |
+| 4 | Implementation | G3 approved (explicit approval of Engineering Planning & Technical Specification). No separate per-feature human approval (DEC-32): the agreed design is preserved and substantial deviations are presented for review | G4 per milestone | Hard per milestone |
 | 5 | QA | Implementation milestone delivered | G5 | Hard |
 | 6 | Release & Deployment | G5 approved | G6 | Hard |
 

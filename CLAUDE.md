@@ -3,7 +3,7 @@
 Project facts, phases, gates and language policy: **`project/PROJECT.md`** (read it first). Generic method: `docs/00-workflow/{WORKFLOW,PROJECT-TRACKING,AI-METHODOLOGY}.md`. Status: `docs/00-workflow/phase-status.md`.
 
 ## Current phase
-Phase 1 — Business Analysis: documents complete, **awaiting human approval (G1)**. Do not start Product Design before G1.
+Phase 2 — Product Design (G1 approved 2026-12-13). Engineering Planning may start once Product Design is submitted, in parallel with the visual review. **No Implementation before explicit approval of Engineering Planning & Technical Specification (G3).**
 
 ## Hard rules
 1. Respect the transition rules in `project/PROJECT.md` (BA approval mandatory before Design; Engineering Planning may start from submitted Design; Engineering Planning & Technical Specification approval mandatory before Implementation).
@@ -11,7 +11,7 @@ Phase 1 — Business Analysis: documents complete, **awaiting human approval (G1
 3. No technology/architecture decisions before Engineering Planning; no paid services without client approval; no implementation code before G3.
 4. No invented requirements: unsourced items become Open Items with a proposed default.
 5. Every requirement traces to its source, a feature, and acceptance scenarios; run `node tools/check-docs.js` before any commit that touches `docs/01-business-analysis` (must pass).
-6. Dual-language docs stay in parity (same IDs/content); single-source docs are listed in `project/PROJECT.md`.
+6. Single Source of Truth (DEC-35): one reference source per document; translate only for review/approval; language per output type and audience (see `project/PROJECT.md`).
 7. "Done" needs evidence. Never commit secrets. Push only for outputs the project brief asks to record in the repository; ask before anything else outward-facing.
 8. Log time per round (`tools/worklog.js`; tokens from `/cost` by the owner).
 

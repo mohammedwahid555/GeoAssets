@@ -95,12 +95,12 @@ Single English source (proposed policy, OI-22). Type: **S** success · **F** fai
 | ID | Refs | T | Scenario |
 |---|---|---|---|
 | AC-LST-01 | FR-AST-06, BR-22 | S | Given many assets, when opening the list, then they appear newest registration first and are paginated. |
-| AC-LST-02 | FR-AST-06, BR-20 | S | Given a name term, when searching, then assets whose name contains it (partial) are returned. |
+| AC-LST-02 | FR-AST-06, BR-20 | S | Given a name term (single word), when searching, then assets whose name contains it (partial) are returned. |
 | AC-LST-03 | FR-AST-06, BR-20 | S | Given an asset number (or part of it), when searching, then matching assets are returned. |
 | AC-LST-04 | FR-AST-06, BR-20 | F | Given a term that exists only in notes, when searching, then the asset is not returned. |
 | AC-LST-05 | FR-AST-06, BR-20, NFR-I18N-03 | S | Given stored "أحمد" and "مدرسة", then queries "احمد" and "مدرسه" match them; diacritics and tatweel in the query are ignored. |
 | AC-LST-06 | BR-20 | S | Given stored "Pole A1", when searching "pole a1", then it matches. |
-| AC-LST-07 | BR-20 | S | Given a query with Arabic-Indic digits, when searching, then it matches the same Western-digit text and numbers. |
+| AC-LST-07 | BR-20 | S | *Optional enhancement (DEC-33) — not mandatory, not a gate criterion:* given a query with Arabic-Indic digits, when searching, then it matches the same Western-digit text and numbers. |
 | AC-LST-08 | FR-AST-06, BR-21 | S | Given category, status and date-range filters plus text, when applied together, then results satisfy all of them (AND); date bounds are inclusive. |
 | AC-LST-09 | BR-21 | F | Given "from" later than "to", when filtering, then a validation message is shown; with only one bound, the filter still works. |
 | AC-LST-10 | FR-AST-06 | E | Given criteria matching nothing, then an empty-state message is shown without error. |

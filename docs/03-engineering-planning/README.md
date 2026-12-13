@@ -1,6 +1,6 @@
 # Phase 3 — Engineering Planning & Technical Specification (NOT STARTED)
 
-Start condition: G1 (BA) approved by a human **and** Product Design submitted. Design *approval* is not required to start (DEC-31). Implementation requires approval of this phase (G3, hard).
+Start condition: G1 approved ✔ (2026-12-13) **and** Product Design submitted; runs in parallel with the visual review (DEC-36). Implementation requires explicit approval of this phase (G3, hard).
 
 ## Expected outputs
 1. Technology study with comparison + recommendation (skill `solution-study`): maps/geo provider for Saudi Arabia (no paid service without approval), KSA boundary source & verification (DEC-18), stack, database (spatial support for the 10 m proximity query), image storage/protection/processing, hosting for demo/test.

@@ -7,8 +7,8 @@ Bilingual (AR/EN) web app to inventory field assets (street lights, trees, signa
 ## Project status / حالة المشروع
 | Phase | Status |
 |---|---|
-| 1. Business Analysis | Documents complete (review PASS) — **awaiting human approval (G1)** |
-| 2. Product Design | Not started (blocked by G1) |
+| 1. Business Analysis | **Approved by the client (G1) — 2026-12-13** |
+| 2. Product Design | In progress |
 | 3. Engineering Planning & Technical Specification | Not started |
 | 4. Implementation | Not started |
 | 5. QA | Not started |

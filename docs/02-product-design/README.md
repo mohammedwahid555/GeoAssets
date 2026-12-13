@@ -1,6 +1,6 @@
 # Phase 2 — Product Design (NOT STARTED, blocked by G1)
 
-Start condition: G1 (BA) approved by a human. Design approval (G2) is tracked but does not block Engineering Planning (DEC-31); per-feature design approval before implementation is proposed (OI-19).
+Start condition met: G1 approved 2026-12-13 (DEC-36). Design approval (G2) is tracked but does not block Engineering Planning (DEC-31); no per-feature human approval (DEC-32).
 
 ## Expected outputs
 - UX flows and information architecture for Admin and Viewer (from BA `06`).

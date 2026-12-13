@@ -34,8 +34,13 @@
 | DEC-29 | Username is case-insensitive and cannot be duplicated regardless of letter case (password stays case-sensitive). | Round 3 |
 | DEC-30 | Arabic search is supported with documented normalization rules (BR-20). | Round 3 |
 | DEC-31 | Workflow transitions: BA approval is mandatory before Product Design; Engineering Planning may start from Product Design without waiting for design approval; Engineering Planning & Technical Specification approval is mandatory before Implementation. Document-review success, business-decision completeness and actual human approval are three distinct states. | Round 3 |
+| DEC-32 | No separate human approval per feature before implementation. The agreed design is preserved and substantial deviations are presented for review, without extra recurring approval procedures. | OI-19 |
+| DEC-33 | Core Arabic search normalization approved: unify alef forms, ya/alef-maqsura and ta-marbuta/ha; ignore diacritics and tatweel for matching only, without changing stored data. Digit normalization and multi-word matching are search-behavior enhancements to be studied, not mandatory scope. | OI-20 |
+| DEC-34 | Registration-date range: inclusive of both ends, Gregorian calendar, Asia/Riyadh time zone, either bound optional, range validated. | OI-21 |
+| DEC-35 | Single Source of Truth: each document has one reference source; translation is produced when needed for review or approval; dual full copies are not required; language is chosen by the nature of the output and its audience. | OI-22 |
+| DEC-36 | Business Analysis (G1) approved by the client on 2026-12-13 after recording DEC-32…DEC-35 and updating affected documents. Product Design may start; after Product Design is submitted, Engineering Planning may proceed in parallel with the visual review; Implementation only after explicit approval of Engineering Planning & Technical Specification. | G1 |
 
-## Open items — all earlier items are resolved by client decisions; new items from round 3 await confirmation
+## Open items — all resolved by client decisions (none open)
 | ID | Item | Proposed default | Owner |
 |---|---|---|---|
 | OI-01 | Password policy, lockout, session timeout, self password change. | **Resolved → DEC-15 (values: engineering study)** | Engineering |
@@ -56,10 +61,10 @@
 | OI-16 | Dates/digits format. | **Resolved → DEC-19** | Product Design (digits) |
 | OI-17 | "Use my current location" button on mobile. | **Resolved → DEC-26** | — |
 | OI-18 | Seed data volume and content. | **Resolved → DEC-27** | — |
-| OI-19 | Must a feature's UI design be approved (or accepted with changes) before that feature is implemented? | Yes, per feature; Engineering Planning may still proceed without design approval (DEC-31). | Client |
-| OI-20 | Confirm Arabic search normalization details in BR-20 (alef forms, ya/alef-maqsura, ta-marbuta/ha, diacritics, tatweel, digit forms, term matching). | As written in BR-20. | Client |
-| OI-21 | Registration-date range filter semantics. | Inclusive of both days; calendar days in Asia/Riyadh; either bound optional. | Client |
-| OI-22 | Documentation language policy (dual full copies vs single source + generated translation) — see `docs/00-workflow/AI-METHODOLOGY.md` §6. | Keep dual copies for the sign-off set until the client decides. | Client |
+| OI-19 | Design approval before implementing a feature. | **Resolved → DEC-32** | — |
+| OI-20 | Arabic search normalization details. | **Resolved → DEC-33** | — |
+| OI-21 | Registration-date range semantics. | **Resolved → DEC-34** | — |
+| OI-22 | Documentation language policy. | **Resolved → DEC-35** | — |
 
 ## Risks
 | ID | Risk | Mitigation |

@@ -1,6 +1,6 @@
 # 11 — Business Analysis Approval Package (Round 3)
 
-**Status: Submitted — pending client approval (Gate G1).** Round 3 applies the client's confirmations and additions. The BA phase as a whole is **not** approved. Three separate states (DEC-31): document review **PASS** · business decisions **complete** except OI-19…OI-22 · human approval **pending**.
+**Status: APPROVED by the client (Gate G1) on 2026-12-13 — DEC-36.** This package is kept as the approved baseline (tag `phase-1-approved`). Round-3 history below; changes after approval go through change requests.
 
 ## What changed in round 3
 - Client answers applied: OI-05…OI-18 resolved (DEC-21…DEC-27). Notably: search by **name and asset number only** (notes are not searched) with category/status/registration-date-range filters, identical on list and map.
