@@ -16,26 +16,33 @@
 | DEC-11 | No extra reports/export. | 11 |
 | DEC-12 | No address/city/region fields. | 12 |
 | DEC-13 | Field data-entry role = future; no production env/compliance certs; 50/10,000 is starting volume; proposed tech not approved; BA not yet approved. | General |
+| DEC-14 | Dashboard available to Admin and Viewer (read-only for Viewer). | OI-09 |
+| DEC-15 | Case-sensitive password; Admin creates accounts and resets passwords; no self-service change, no forced first-login change, no email/phone recovery; strength, failed-login and lockout rules decided in the engineering study with justification. | OI-01 |
+| DEC-16 | Admin creates/edits users and roles, activates/deactivates; no permanent deletion; multiple Admins; ≥ 1 active Admin always; no self-deactivation/self-role-change; deactivated user cannot log in; changes apply from next protected request. | OI-02 |
+| DEC-17 | Proximity check on create, location change and category change; ≤ 10 m, same category, active only, excluding the asset itself; warning only. | OI-03 |
+| DEC-18 | Location must be inside Saudi Arabia borders; saving outside is rejected; boundary source/verification in the Technical Specification. | OI-04 |
+| DEC-19 | Gregorian, DD/MM/YYYY, Asia/Riyadh; Arabic default, switchable to English; digit style in Product Design. | OI-16 |
+| DEC-20 | Performance approved: page load ≤ 3 s; search/filter ≤ 2 s; 50 accounts / 10,000 assets initial (not a maximum; not 50 concurrent); document test environment; scalability study in engineering. | NFR |
 
-## Open items (need client confirmation; default applies if no objection)
+## Open items — resolved ones point to their decision; the rest await client confirmation (default applies if no objection)
 | ID | Item | Proposed default | Owner |
 |---|---|---|---|
-| OI-01 | Password policy, lockout, session timeout, self password change. | ≥ 8 chars; temporary lockout after 5 failed attempts; 30 min idle timeout; users can change own password. | Client |
-| OI-02 | Users: deactivate vs delete; last-admin protection. | Deactivate only; the last active Admin cannot be deactivated/demoted; Admin cannot deactivate self. | Client |
-| OI-03 | Proximity check when editing/moving an asset. | Also on location change, excluding the asset itself. | Client |
-| OI-04 | Coordinates outside Saudi Arabia. | Rejected (boundary precision in engineering). | Client |
+| OI-01 | Password policy, lockout, session timeout, self password change. | **Resolved → DEC-15 (values: engineering study)** | Engineering |
+| OI-02 | Users: deactivate vs delete; last-admin protection. | **Resolved → DEC-16** | — |
+| OI-03 | Proximity check when editing/moving an asset. | **Resolved → DEC-17** | — |
+| OI-04 | Coordinates outside Saudi Arabia. | **Resolved → DEC-18 (boundary method: Technical Specification)** | Engineering |
 | OI-05 | Search fields and behavior. | Partial match on name, asset number, notes; filters: category, status. | Client |
 | OI-06 | Category names language. | Both AR and EN required. | Client |
 | OI-07 | Language of asset names/notes. | Single free text as entered. | Client |
 | OI-08 | Mandatory fields. | name, category, status, location. | Client |
-| OI-09 | Viewer access to dashboard. | Admin only (brief lists indicators only for Admin). | Client |
+| OI-09 | Viewer access to dashboard. | **Resolved → DEC-14** | — |
 | OI-10 | Supported browsers. | Latest two versions of Chrome, Edge, Safari, Firefox. | Client |
 | OI-11 | Concurrent edits of same asset. | Detect and warn the second editor (approach in engineering). | Engineering |
 | OI-12 | Category name uniqueness. | Unique per language. | Client |
 | OI-13 | Image of a soft-deleted asset. | Retained, inaccessible. | Engineering |
 | OI-14 | First Admin bootstrap. | Created via initial setup/seed. | Engineering |
 | OI-15 | List sorting/pagination. | Newest registration first; paged. | Client |
-| OI-16 | Dates/digits format. | Gregorian dates, Saudi time zone (UTC+3), Western digits 0–9 in both languages (Arabic-Indic optional). | Client |
+| OI-16 | Dates/digits format. | **Resolved → DEC-19** | Product Design (digits) |
 | OI-17 | "Use my current location" button on mobile. | Allowed as convenience; user can adjust the point. | Client |
 | OI-18 | Seed data volume and content. | Several hundred–10,000 synthetic assets across 3+ categories near KSA cities. | Engineering |
 
@@ -43,7 +50,7 @@
 | ID | Risk | Mitigation |
 |---|---|---|
 | R-01 | 10 m threshold vs GPS accuracy → false positives/negatives. | Warning only; show distances; allow manual pin adjustment. |
-| R-02 | Map performance at 10k+ assets on mobile. | Clustering / viewport loading (Phase 2). |
+| R-02 | Map performance at 10k+ assets on mobile. | Clustering / viewport loading (Phase 3). |
 | R-03 | Map provider cost/licensing. | Comparison + approval before any paid service. |
 | R-04 | RTL/i18n defects. | Bilingual from day one; test both. |
 | R-05 | Accidental deletion with no restore UI. | Confirmation dialog; data retained (restore later = FE-03). |

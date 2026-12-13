@@ -5,14 +5,17 @@ Priority: M = Must. Source: Brief = original brief; Q# = client Q&A answer numbe
 ## Authentication & Users
 | ID | Requirement | Actor | Source | Acceptance criteria |
 |---|---|---|---|---|
-| FR-AUTH-01 | The system shall authenticate users with username and password. | All | Q1 | Given valid credentials → access granted per role. Given invalid → generic error, no access. |
+| FR-AUTH-01 | The system shall authenticate users with username and password (password is case-sensitive). | All | Q1, DEC-15 | Valid credentials → access per role. Invalid, including wrong letter case → generic error, no access. |
 | FR-AUTH-02 | The system shall allow logout and end the session. | All | Q1 | After logout, protected pages require login again. |
 | FR-AUTH-03 | The system shall not offer self-registration. | — | Q1 | No public sign-up page/endpoint exists. |
 | FR-AUTH-04 | Unauthenticated visitors shall not access any data. | — | Brief (data protection) | Any data URL/API without a session is rejected. |
 | FR-USR-01 | Admin shall create user accounts (username, initial password, role Admin/Viewer, display name). | Admin | Q1 | Usernames unique; new user can log in. |
 | FR-USR-02 | Admin shall edit a user's details and role. | Admin | Q1 | Change takes effect at next request/login. |
-| FR-USR-03 | Admin shall deactivate/reactivate a user. | Admin | Q1, OI-02 | Deactivated user cannot log in; data they touched remains. |
-| FR-USR-04 | Admin shall reset a user's password. | Admin | Q1, OI-01 | User logs in with the new password; old one invalid. |
+| FR-USR-03 | Admin shall deactivate/reactivate a user; users are never permanently deleted. | Admin | Q1, DEC-16 | Deactivated user cannot log in; the record remains; no delete operation exists. |
+| FR-USR-04 | Admin shall create and reset user passwords; there is no self-service change, no forced change at first login, and no email/phone recovery. | Admin | Q1, DEC-15 | User logs in with the new password; old one invalid; no password-change/recovery feature is exposed to users. |
+| FR-USR-05 | At least one active Admin shall exist at all times; multiple Admins are allowed. | System | DEC-16 | Any deactivation or role change that leaves zero active Admins is rejected with a message. |
+| FR-USR-06 | An Admin shall not deactivate own account or change own role. | System | DEC-16 | Attempt rejected; another Admin may act on that account. |
+| FR-USR-07 | Role change or deactivation shall take effect on the user's next protected request. | System | DEC-16 | A deactivated user's next protected request is rejected without waiting for session expiry or re-login. |
 
 ## Assets
 | ID | Requirement | Actor | Source | Acceptance criteria |
@@ -43,15 +46,16 @@ Priority: M = Must. Source: Brief = original brief; Q# = client Q&A answer numbe
 | FR-MAP-03 | The map shall distinguish assets by status (color **and** a second cue, e.g., icon/shape) with a legend. | All | Brief, NFR-UX-03 | Three statuses visually distinct, incl. for color-blind users. |
 | FR-MAP-04 | Selecting an asset shall show its data. | All | Brief | Popup/panel shows number, name, category, status, notes, date, image. |
 | FR-MAP-05 | Search and filter shall apply to the map. | All | Brief | Map shows only matching assets. |
-| FR-MAP-06 | When saving a location, the system shall warn if an active asset of the same category is within ≤ 10 m; Admin may proceed without justification. | Admin | Q5, BR-03 | Warning lists nearby assets (number, name, distance); "Continue" saves; "Cancel" returns. |
-| FR-MAP-07 | Map scope is Saudi Arabia (default view and valid coordinates). | All | Q10 | Default view covers KSA. |
+| FR-MAP-06 | When creating an asset, changing its location, or changing its category, the system shall warn if another active asset of the same category (excluding the asset being edited, and soft-deleted assets) is within ≤ 10 m; the user may proceed without justification. | Admin | Q5, DEC-17, BR-03 | Warning lists nearby assets (number, name, distance); "Continue" saves; "Cancel" returns. |
+| FR-MAP-07 | Map scope is Saudi Arabia (default view covers the Kingdom). | All | Q10 | Default view covers KSA. |
+| FR-MAP-08 | The system shall reject saving an asset whose location is outside the borders of Saudi Arabia. | Admin | DEC-18, BR-10 | Save blocked with a clear message; boundary source and verification method are defined in the Technical Specification. |
 
 ## Dashboard
 | ID | Requirement | Actor | Source | Acceptance criteria |
 |---|---|---|---|---|
-| FR-DSH-01 | Show total number of assets. | Admin | Brief | Equals count of active assets. |
-| FR-DSH-02 | Show asset count by category. | Admin | Brief | Sum equals total. |
-| FR-DSH-03 | Show asset count by status. | Admin | Brief | Sum equals total. |
-| FR-DSH-04 | Indicators shall exclude soft-deleted assets. | Admin | Q3 | Deleting an asset reduces counts. |
+| FR-DSH-01 | Show total number of assets. | All | Brief, DEC-14 | Equals count of active assets. |
+| FR-DSH-02 | Show asset count by category. | All | Brief, DEC-14 | Sum equals total. |
+| FR-DSH-03 | Show asset count by status. | All | Brief, DEC-14 | Sum equals total. |
+| FR-DSH-04 | Indicators shall exclude soft-deleted assets. | All | Q3, DEC-14 | Deleting an asset reduces counts. |
 
-Viewer access to the dashboard: OI-09 (default: Admin only).
+Dashboard is available to Admin and Viewer, read-only for Viewer (DEC-14).

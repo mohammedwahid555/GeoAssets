@@ -26,7 +26,7 @@ SSO (Nafath/AD) · self-registration · status history · deleted-asset manageme
 | Client (authority) | Approves each phase (gates). |
 
 ## Context
-Used inside Saudi Arabia. Initial volume: **50 user accounts and 10,000 assets — a starting size, not a maximum**. Technology and architecture are **not decided** here; they are selected in Phase 2 with comparison and recommendation. No paid services without prior approval.
+Used inside Saudi Arabia. Initial volume: **50 user accounts and 10,000 assets — a starting size, not a maximum**. Technology and architecture are **not decided** here; they are selected in Phase 3 (Engineering Planning & Technical Specification) with comparison and recommendation. No paid services without prior approval.
 
 ## Assumptions
 A-01 Users have internet access (no offline). A-02 Assets are physical items with a single point location. A-03 Demo/test environment only. A-04 Items not in the brief/Q&A are Open Items (`08`), not requirements.

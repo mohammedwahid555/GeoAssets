@@ -12,8 +12,8 @@ Source: Brief "Users", Q&A#1, general clarifications. Authorization must be enfo
 | Delete (soft) asset | ✔ | ✘ |
 | Upload / replace / remove asset image | ✔ | ✘ |
 | Manage categories (add/edit/delete) | ✔ | ✘ |
-| Dashboard indicators | ✔ | ✘ *(OI-09: default, to be confirmed)* |
+| Dashboard indicators (read-only) | ✔ | ✔ |
 | Manage user accounts (create, edit, role, deactivate, reset password) | ✔ | ✘ |
-| Change own password | ✔ | ✔ *(OI-01)* |
+| Change own password / password recovery | ✘ | ✘ *(not required — DEC-15)* |
 
-Rules: one role per account · no self-registration · accounts exist only if created by an Admin · field data-entry role is a future enhancement (FE-08).
+Rules: one role per account · an Admin cannot disable own account or change own role · at least one active Admin always exists (BR-13..16) · no self-registration · accounts exist only if created by an Admin · field data-entry role is a future enhancement (FE-08).

@@ -1,6 +1,6 @@
 # 10 — Completeness Review & Traceability
 
-Result: **PASS with open items** (OI-01…OI-18 need client confirmation; none blocks Phase 2 except those marked Client with non-default preference).
+Result: **PASS** after round 2 (client decisions DEC-14…DEC-20 applied). Resolved: OI-01, 02, 03, 04, 09, 16. **12 open items remain** (OI-05, 06, 07, 08, 10, 11, 12, 13, 14, 15, 17, 18) with proposed defaults, listed for confirmation in `11`.
 
 ## Brief → Requirements
 | Brief item | Covered by |
@@ -26,8 +26,10 @@ Result: **PASS with open items** (OI-01…OI-18 need client confirmation; none b
 ## Q&A → Requirements
 Q1→DEC-01: FR-AUTH-01..03, FR-USR-* · Q2→BR-01, FR-AST-02 · Q3→BR-02, FR-AST-05, FR-DSH-04 · Q4→BR-06, BR-12, NFR-SEC-07 · Q5→BR-03, FR-MAP-06 · Q6→BR-04, FR-CAT-03 · Q7→BR-05, FR-AST-08, NFR-SEC-04/06 · Q8→FE-04 · Q9→FE-05/06, NFR-DATA-02 · Q10→NFR-GEO-01, NFR-COST-01 · Q11→FE-06 · Q12→FE-07 · General→DEC-13, NFR-ENV-01.
 
+Round 2: DEC-14→FR-DSH-01..04 · DEC-15→FR-AUTH-01, FR-USR-04, BR-08, NFR-SEC-03 · DEC-16→FR-USR-03, 05..07, BR-13..16 · DEC-17→FR-MAP-06, BR-03 · DEC-18→FR-MAP-08, BR-10 · DEC-19→NFR-I18N-01, BR-17 · DEC-20→NFR-PERF-01..04.
+
 ## Gaps found by analysis (raised as open items)
-Authentication hardening (OI-01), user lifecycle (OI-02), proximity on edit (OI-03), coordinate validity (OI-04), search semantics (OI-05), bilingual data (OI-06/07), mandatory fields (OI-08), Viewer dashboard (OI-09), browsers (OI-10), concurrency (OI-11), uniqueness (OI-12), deleted image (OI-13), bootstrap (OI-14), sorting (OI-15), date/digits (OI-16), device location (OI-17), seed data (OI-18).
+Remaining open items: search semantics (OI-05), bilingual data (OI-06/07), mandatory fields (OI-08), browsers (OI-10), concurrency (OI-11), uniqueness (OI-12), deleted image (OI-13), bootstrap (OI-14), sorting (OI-15), device location (OI-17), seed data (OI-18).
 
 ## Contradiction check
 Soft-deleted assets are hidden everywhere (BR-02) yet still block category deletion (BR-04) — consistent, intentional; the UI message must not reveal hidden asset details. No other conflicts found.

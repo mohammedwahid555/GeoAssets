@@ -4,13 +4,18 @@
 |---|---|---|
 | BR-01 | Asset number is system-generated, unique, immutable; no mandated format. | Q2 |
 | BR-02 | Delete = soft delete. Soft-deleted assets are hidden from list, map, search and dashboard. No UI to view/restore them in this version. | Q3 |
-| BR-03 | Proximity: on saving a location, compare to **active** assets of the **same category** within **≤ 10 m**. If found → show warning; Admin may continue; no reason required. Different categories and soft-deleted assets are ignored. | Q5 |
+| BR-03 | Proximity is checked when creating an asset, changing its location, or changing its category: compare with other **active** assets of the **same category** within **≤ 10 m**, excluding the asset being edited and soft-deleted assets. If found → warning; user may continue; no reason required. | Q5, DEC-17 |
 | BR-04 | A category linked to any asset (active or soft-deleted) cannot be deleted. No automatic reassignment. | Q6 |
 | BR-05 | Image: max one per asset, optional, JPG/PNG only, ≤ 5 MB. Storage/protection/processing decided in engineering. | Q7 |
 | BR-06 | Only the **current** status is tracked. Status history is a future enhancement. | Q4 |
 | BR-07 | Admin has full data/user management; Viewer is read-only. | Brief |
-| BR-08 | User accounts are created/managed by Admin only; username + password login; no self-registration; no SSO. | Q1 |
+| BR-08 | User accounts are created/managed by Admin only; username + case-sensitive password; no self-registration, no SSO, no self-service password change, no forced first-login change, no email/phone recovery. Password strength, failed-login handling and lockout are defined in the engineering study with justification. | Q1, DEC-15 |
 | BR-09 | Registration date is system-set at creation. | Brief |
-| BR-10 | Location is a single geographic point inside Saudi Arabia. *(assumption — OI-04)* | Q10 |
+| BR-10 | Location is a single geographic point **inside the borders of Saudi Arabia**; saving outside is not allowed. Boundary source and verification method: Technical Specification. | Q10, DEC-18 |
 | BR-11 | Mandatory on create: name, category, status, location. Optional: image, notes. *(assumption — OI-08)* | Brief |
 | BR-12 | Business history (e.g., status history) is distinct from technical/security logs. Only the latter are in scope. | Q4 |
+| BR-13 | Users are never permanently deleted; they are activated/deactivated. A deactivated user cannot log in. | DEC-16 |
+| BR-14 | Multiple Admins are allowed; at least one active Admin must always exist. | DEC-16 |
+| BR-15 | An Admin cannot deactivate own account or change own role. | DEC-16 |
+| BR-16 | Role change or deactivation applies from the user's next protected request. | DEC-16 |
+| BR-17 | Gregorian calendar, DD/MM/YYYY, Asia/Riyadh time zone; Arabic is the default language, switchable to English; digit style is decided in Product Design. | DEC-19 |

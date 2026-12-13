@@ -11,13 +11,13 @@
 | US-06 | As an Admin, I manage categories. | FR-CAT-01..04 |
 | US-07 | As any user, I browse assets on the map, color-coded by status, and open details. | FR-MAP-02..04 |
 | US-08 | As any user, I search and filter assets in list and map. | FR-AST-06, FR-MAP-05 |
-| US-09 | As an Admin, I view totals by category and status. | FR-DSH-01..04 |
+| US-09 | As any user, I view totals by category and status (read-only). | FR-DSH-01..04 |
 | US-10 | As any user, I use the system in Arabic or English on my phone or PC. | NFR-I18N, NFR-UX |
 
 ## Flows
 **F1 Register asset (Admin):** Open "New asset" → fill name/category/status/notes → choose location on map → (optional) image → Save → system checks proximity (BR-03) → if nearby same-category active asset: warning with list → *Continue* or *Cancel* → asset saved with auto number and date → confirmation.
 
-**F2 Edit asset:** Select asset → Edit → change fields/location/image → Save (proximity check on location change per OI-03) → updated.
+**F2 Edit asset:** Select asset → Edit → change fields/location/image → Save (proximity check when the location or category changes, DEC-17) → updated.
 
 **F3 Delete asset:** Select asset → Delete → confirm → soft-deleted → disappears from list/map/search/dashboard.
 
@@ -27,6 +27,6 @@
 
 **F6 User management (Admin):** Users → Create/Edit/Deactivate/Reset password.
 
-**F7 Dashboard (Admin):** Open dashboard → total, by category, by status.
+**F7 Dashboard (any user, read-only):** Open dashboard → total, by category, by status.
 
 **Alternate/exception paths:** invalid login · unauthorized action (blocked server-side) · image wrong type/size · coordinates outside KSA · category delete blocked · duplicate username/category name.
