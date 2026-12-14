@@ -81,7 +81,8 @@ public class SchemaTests(DbFixture fx) : IClassFixture<DbFixture>
         await using var db = fx.NewContext(); var c = NewCat(); db.Categories.Add(c); await db.SaveChangesAsync();
         var a = NewAsset(c.Id); var b = NewAsset(c.Id); db.Assets.AddRange(a, b); await db.SaveChangesAsync();
         Assert.True(a.Number >= 100000); Assert.True(b.Number > a.Number);
-        var t = await db.Database.SqlQuery<string>($"select number_text as \"Value\" from assets where id = {a.Id}").SingleAsync();
+        var id = a.Id;
+        var t = await db.Assets.Where(x => x.Id == id).Select(x => EF.Property<string>(x, "NumberText")).SingleAsync();
         Assert.Equal(a.Number.ToString(), t);
     }
 
@@ -90,8 +91,9 @@ public class SchemaTests(DbFixture fx) : IClassFixture<DbFixture>
     {
         await using var db = fx.NewContext(); var c = NewCat(); db.Categories.Add(c); await db.SaveChangesAsync();
         var a = NewAsset(c.Id); a.DeletedAt = DateTimeOffset.UtcNow; db.Assets.Add(a); await db.SaveChangesAsync();
-        db.Categories.Remove(c);
-        Assert.Equal("23503", (await Rejected(() => db.SaveChangesAsync())).SqlState);
+        var cid = c.Id; db.ChangeTracker.Clear();     // delete straight at the database: the constraint, not EF, must refuse
+        var ex = await Assert.ThrowsAnyAsync<PostgresException>(() => db.Categories.Where(x => x.Id == cid).ExecuteDeleteAsync());
+        Assert.Equal("23503", ex.SqlState);
     }
 
     [Fact]
