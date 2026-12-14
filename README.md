@@ -29,3 +29,12 @@ Bilingual (AR/EN) web app to inventory field assets (street lights, trees, signa
 
 ## Start here / ابدأ من هنا
 Read **[11-ba-approval-package.ar.md](docs/01-business-analysis/11-ba-approval-package.ar.md)** (or `.en.md`).
+
+## Build, test, run (Implementation) / البناء والاختبار
+Prerequisites: .NET SDK 10 (pinned in `global.json`), Node 22, and for database tests a PostgreSQL 18 + PostGIS 3.7 (pinned image `postgis/postgis:18-3.7`).
+```
+dotnet build -warnaserror                      # backend (src/Api, Application, Domain, Infrastructure, Cli; tests/)
+cd web && npm ci && npm run build && npm test  # frontend (React + TypeScript, Vite)
+node tools/ci.js                               # the whole pipeline (same command locally and in GitHub Actions)
+```
+Database tests need `GEOASSETS_TEST_DB` (an admin connection string to a PostGIS server, e.g. `Host=localhost;Username=postgres;Password=...;Database=postgres`). Without it the pipeline reports **INCOMPLETE** (exit 3) — a database test that did not run is never counted as a pass. Operator commands: `dotnet run --project src/Cli -- migrate` and `-- load-boundary` (`ConnectionStrings__Default` required; see `.env.example`). Data attribution: `NOTICE-DATA.md`.

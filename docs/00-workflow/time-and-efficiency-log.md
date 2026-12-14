@@ -78,3 +78,19 @@ Reading: the skill bought one extra defect for about +3.6% tokens and +22% time 
 | Correction made | boundary comparison reported absolute areas from a crude formula that contradicted the dataset's metadata; removed and the script re-run |
 | Not claimed | no saving from AI assistance: the AI plan is a hypothesis; baseline 469 h vs AI plan are not compared until calibrated with actuals |
 | Measurements | `node tools/usage-report.js` (tokens), `tools/worklog.js` for time — cost still needs owner rates |
+
+## 10. M0 checkpoint (Implementation, 2026-12-14) — measured vs planned
+| Item | Value |
+|---|---|
+| Tasks delivered (machine evidence) | T-00-1, T-00-2, T-00-3, T-00-4, T-00-6 (T-00-5 belongs to M1 by plan) |
+| Wall-clock, session worklog | **29 min** (17:35 → 18:04 UTC, includes CI waits and 4 CI runs) — `tools/worklog.js` |
+| Main-session tokens in the M0 window | **≈ 63,300 output tokens, 63 API calls** (`tools/usage-report.js`, windows 6504b7b→e5bdb3f; the first window also contains the GitHub-issue creation). Cost not computed (no owner rates) |
+| Human intervention | 1 instruction (G3 approval + "start M0"). **Human review time: 0 so far** — the code has not been reviewed by a human; "Code review by a human" subtasks stay unticked until G4 |
+| Plan comparison | Traditional baseline for these 5 tasks: 32 h (PERT 4+6+8+5+9). AI plan hypothesis (likely): 9 h AI + 4.25 h human. Observed: 0.5 h AI wall-clock, human 0 h (unreviewed). **Not a valid saving claim**: scaffold-type tasks with a complete spec, no human review yet, no per-task timing, one session |
+| Rework / defects found by CI | 4 red CI runs: (1) two DB-test defects (EF change-tracker misuse in a test; raw-SQL composition), (2) wrong SQLSTATE expectation — **PostgreSQL raises 23001 (not 23503) for ON DELETE RESTRICT; spec §5.2 corrected**, (3) test-role creation race between parallel fixtures. Also: EF Core version conflict (Design 10.0.16 vs Npgsql 10.0.15) and a vitest failure caused by lower-case drive letters on Windows (pipeline now normalises the path) |
+| Quality evidence | CI green on `main`: 4 unit/integration + 15 real-PostGIS tests (constraints, least-privilege role, 20 inside/12 outside places on the real boundary file, checksum refusal, atomic reload, invalid geometry refused), 18 frontend tests, typecheck, production build, docs checks. Not done: no browser/visual check of the shell, no human review, CLI `migrate` not executed standalone |
+| What helped (observed) | the task specs (every field was usable as written); **real PostGIS in CI found 3 defects and 1 spec error that no local check could**; `ci.js` selftest proves red/incomplete/green |
+| What cost time | no local PostgreSQL/Docker: each database fix needed a push and a 2–3 min CI round trip (4 round trips). A local PostGIS would remove most of that waiting — **proposed to the owner** |
+| Method change now | per-task start/stop timing via `tools/worklog.js` from T-01-1 (M0 had only an aggregate, so no per-type calibration is possible yet) |
+| Calibration decision | **No numbers in `08` changed**: one aggregate window of five scaffold tasks cannot calibrate types A/B/C. Re-calibrate per type at the M1 checkpoint with per-task data |
+| Open from M0 | whether a maritime dataset should be combined into the boundary (data question in T-00-4) was **not studied**; Arabic tile quality is T-03-7 (M1) |
