@@ -1,0 +1,436 @@
+# Implementation Tracker — checklist (Epic → Feature → Task → Subtask)
+
+Status: **not started — G3 not approved.** Generated from `12-feature-inventory.md` and `06-task-breakdown.md` by `node tools/github-bootstrap.js --tracker`. Tick a box only with evidence (commit/PR/test result). The same hierarchy is created as GitHub issues by `--apply`; where both exist the GitHub issues are the live source and this file is the offline copy.
+
+## Epic: EPIC: GeoAssets v1 — geographic asset management (KSA)
+
+- [ ] **Foundations & release (no single feature)**
+  - [ ] **T-00-1** Solution skeleton, build, config, health endpoint _(M0 Foundations, 4 h)_
+    - [ ] Implement — create the layers of §2.1/§2.2, one solution + one SPA, config from environment, `/health`.
+    - [ ] Components — Api/Application/Domain/Infrastructure projects, Vite app, `.editorconfig`, `.env.example`.
+    - [ ] Security — no secrets in repo; `.env` ignored; HTTPS/HSTS configuration in the proxy stage.
+    - [ ] Error/edge handling — global exception handler → error model §4.2.
+    - [ ] Tests written and passing — build passes; `/health` smoke.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — repo builds from clean checkout using documented commands.
+  - [ ] **T-00-2** Local and CI pipeline (build, tests with PostGIS, docs checks) _(M0 Foundations, 6 h)_
+    - [ ] Implement — one script runs build, unit, integration (real PostGIS container), `node tools/check-docs.js`, `gen-test-matrix --check`; the same script runs locally and in CI.
+    - [ ] Components — script, optional GitHub Actions workflow (free minutes to be confirmed before enabling, NFR-COST-01).
+    - [ ] Data — disposable test database per run.
+    - [ ] Business/validation rules — a failing or skipped mandatory test fails the pipeline (not a pass).
+    - [ ] Security — CI secrets only from the platform store.
+    - [ ] Error/edge handling — container start failure is a hard error, not a skip.
+    - [ ] Tests written and passing — pipeline self-test with a deliberately failing test.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — green run on `main` and a red run proven for a broken change.
+  - [ ] **T-00-3** Database foundation: PostGIS image, migrations, schema §3 _(M0 Foundations, 8 h)_
+    - [ ] Implement — implement §3 as migrations; PostGIS image pinned; extensions created by migration.
+    - [ ] Components — EF Core migrations, `assets_number_seq`, GiST/unique indexes, CHECK constraints.
+    - [ ] Data — all tables of §3; coordinates rounded to 7 decimals in the domain, not in SQL.
+    - [ ] Business/validation rules — FK RESTRICT on assets.category_id; unique keys per §5.1; username key unique.
+    - [ ] Security — least-privilege DB role for the app (no superuser).
+    - [ ] Error/edge handling — migration is idempotent and re-runnable on an empty database.
+    - [ ] Tests written and passing — integration: constraints reject duplicate keys, orphan category, bad role/status.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — empty DB → schema in one command; constraint tests green.
+  - [ ] **T-05-1** QA execution, functional test cases (95: AUTH, USR, CAT, AST, EDT, DEL, IMG, LST, LOC, PRX) _(QA, 14 h)_
+    - [ ] Implement — execute the 95 functional test cases from the generated matrix against the delivered build, record result and evidence per case.
+    - [ ] Components — matrix results, bug issues linked to task, fix and retest.
+    - [ ] Data — the 10,000 dataset and the seeded boundary/near-duplicate cases.
+    - [ ] Business/validation rules — a mandatory test not run or failed is not a pass; bugs closed only after independent retest.
+    - [ ] Error/edge handling — blocked tests reported as blocked, never as passed.
+    - [ ] Tests written and passing — TC-AUTH, TC-USR, TC-CAT, TC-AST, TC-EDT, TC-DEL, TC-IMG, TC-LST, TC-LOC, TC-PRX.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — all 95 executed with evidence; open bugs listed.
+  - [ ] **T-05-2** QA execution, cross-cutting test cases (35: MAP, DTL, DSH, I18N, SEC, PRF, DAT) _(QA, 12 h)_
+    - [ ] Implement — execute the 35 map/details/dashboard/i18n/security/performance/data test cases.
+    - [ ] Components — same matrix, performance and security reports as evidence.
+    - [ ] Data — the 10,000 dataset.
+    - [ ] Business/validation rules — same result rules; performance results always quote the recorded environment.
+    - [ ] Error/edge handling — performance miss reported as a miss, not re-labelled.
+    - [ ] Tests written and passing — TC-MAP, TC-DTL, TC-DSH, TC-I18N, TC-SEC, TC-PRF, TC-DAT.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — all 35 executed with evidence.
+  - [ ] **T-06-1** Packaging (Compose), runbook, seed, release notes, G6 evidence _(Release, 9 h)_
+    - [ ] Implement — Compose bundle, seed/bootstrap, runbook, release notes, rollback note.
+    - [ ] Components — compose files, runbook.
+    - [ ] Data — none production.
+    - [ ] Business/validation rules — separate implemented / accepted / delivered states.
+    - [ ] Security — no secrets in the bundle.
+    - [ ] Error/edge handling — clean-machine install tested.
+    - [ ] Tests written and passing — install from scratch following the runbook.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — G6 evidence assembled.
+  - [ ] **T-06-2** Minimal operator and user guide (AR/EN) _(Release, 6 h)_
+    - [ ] Implement — short AR/EN operator and user guide from the screens.
+    - [ ] Components — two documents.
+    - [ ] Business/validation rules — only features delivered.
+    - [ ] Tests written and passing — a reviewer follows the guide once.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — reviewed.
+- [ ] **F-01 Authentication & session**
+  - [ ] **T-00-5** First-Admin bootstrap command _(M1 Access, 3 h)_
+    - [ ] Implement — CLI command per §5.9.
+    - [ ] Components — `bootstrap-admin` command using AuthService hasher.
+    - [ ] Data — inserts one active Admin.
+    - [ ] Business/validation rules — refuses when any Admin exists; username rules same as UI.
+    - [ ] Security — password from prompt/stdin/one-time env var or generated and printed once; never logged; strength rules apply.
+    - [ ] Error/edge handling — concurrent double-run: unique key makes the second fail.
+    - [ ] Tests written and passing — first run ok, second refused, password absent from logs.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — documented in runbook (T-06-1).
+  - [ ] **T-01-1** Sessions, login/logout API, hashing, rate limiting _(M1 Access, 12 h)_
+    - [ ] Implement — §5.9.
+    - [ ] Components — AuthService, PasswordHasher (argon2id, versioned), SessionStore, LoginAttempts, endpoints `/auth/*`, `/me`.
+    - [ ] Data — users, sessions, login_attempts.
+    - [ ] Business/validation rules — username case-insensitive, password case-sensitive; same generic error for unknown/wrong/deactivated; 5 consecutive failures per (username, IP) → 15 min lock; counters reset on success.
+    - [ ] Security — timing-equalized check for unknown users; session id rotation; cookie flags; CSRF token.
+    - [ ] Error/edge handling — lock expiry, clock skew tolerant; expired/idle sessions → 401.
+    - [ ] Tests written and passing — AC-AUTH-01…09, lockout, session expiry, unknown-user timing equalization smoke.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — AC-AUTH-01…09 pass against real DB.
+  - [ ] **T-01-3** Login screen and route guards (S-01, S-13) _(M1 Access, 6 h)_
+    - [ ] Implement — S-01/S-13 from the prototype behaviour.
+    - [ ] Components — login form, route guard, 401 interceptor, language switch.
+    - [ ] Data — `/me` cached in memory.
+    - [ ] Business/validation rules — generic error text; deactivated user redirected with message (D-15).
+    - [ ] Security — no credentials stored; autocomplete attributes correct.
+    - [ ] Error/edge handling — network error vs 401 vs 429 distinguished.
+    - [ ] Tests written and passing — E2E login success/fail/lockout in AR and EN.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — E2E green in both directions.
+- [ ] **F-02 User management**
+  - [ ] **T-01-4** Users API: create, edit, role, activate, reset password _(M1 Access, 12 h)_
+    - [ ] Implement — §5.2 (advisory lock + OCC), §5.9.
+    - [ ] Components — UserService, endpoints `/users*`.
+    - [ ] Data — users; sessions deleted on deactivate/reset.
+    - [ ] Business/validation rules — username key unique; self-change rejected; last Admin protected; no delete path.
+    - [ ] Security — Admin-only; password policy; no hash ever returned.
+    - [ ] Error/edge handling — concurrent demotions → exactly one succeeds, the other `last_admin`; version conflicts → 409.
+    - [ ] Tests written and passing — AC-USR-01…12 plus a 2-thread race test on last-Admin.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — race test stable over 100 repetitions.
+  - [ ] **T-01-5** Users screens (S-11, S-12) _(M1 Access, 9 h)_
+    - [ ] Implement — S-11/S-12.
+    - [ ] Components — list, create dialog, role select, activate/deactivate, reset-password dialog.
+    - [ ] Data — none beyond API.
+    - [ ] Business/validation rules — refusal messages for self-change/last Admin mapped from codes.
+    - [ ] Security — role-gated route, password field `autocomplete=new-password`.
+    - [ ] Error/edge handling — 409 shows latest data and keeps input (OI-ENG-05 pattern).
+    - [ ] Tests written and passing — E2E for create, duplicate username case variants, last-Admin refusal.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — E2E green; reviewed against prototype.
+- [ ] **F-03 Category management**
+  - [ ] **T-02-1** Categories API with category key and FK RESTRICT _(M2 Catalogue, 8 h)_
+    - [ ] Implement — §5.1 category key, §5.2 delete.
+    - [ ] Components — CategoryService, endpoints.
+    - [ ] Data — categories with keys and unique indexes.
+    - [ ] Business/validation rules — names mandatory AR+EN; unique per language; delete blocked if any asset (any state) references it; generic message.
+    - [ ] Security — Admin-only writes; message leaks no counts.
+    - [ ] Error/edge handling — concurrent create of same name → unique violation → 409 `name_taken`; delete race → FK violation → 409.
+    - [ ] Tests written and passing — AC-CAT-01…09 including soft-deleted-only usage and مدرسة/مدرسه distinctness.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — AC-CAT-01…09 pass.
+  - [ ] **T-02-2** Categories screens (S-09, S-10) _(M2 Catalogue, 6 h)_
+    - [ ] Implement — S-09/S-10.
+    - [ ] Components — table, form dialog, blocked-delete dialog.
+    - [ ] Data — none.
+    - [ ] Business/validation rules — name displayed by current UI language wherever shown (FR-CAT-02).
+    - [ ] Security — route gated; Viewer sees no controls.
+    - [ ] Error/edge handling — `name_taken` shown on the right field.
+    - [ ] Tests written and passing — E2E add/rename/blocked delete in both languages.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — E2E green.
+- [ ] **F-04 Asset registration**
+  - [ ] **T-02-3** Asset core: validation, number, create/update with OCC, soft-delete filter _(M2 Catalogue, 12 h)_
+    - [ ] Implement — AssetService with one transaction per use case; global filter for soft delete; calls LocationValidator (T-02-4) before saving; the proximity check and acknowledgement flow are wired in T-03-5 using the service of T-03-4 (so this task completes functionally before proximity, and `POST/PATCH` accept `acknowledgedNearby` from the start).
+    - [ ] Components — Domain `AssetValidator`, `AssetService`, endpoints create/update/get.
+    - [ ] Data — assets, number sequence, `name_search`.
+    - [ ] Business/validation rules — name 1–100 and notes ≤ 1000 counted in code points after trim; status enum; category required; registration date server-set; number immutable; server re-checks KSA (calls T-02-4).
+    - [ ] Security — Admin-only writes; mass-assignment prevented by explicit DTOs.
+    - [ ] Error/edge handling — version conflict 409; unknown category 400; sequence gaps accepted.
+    - [ ] Tests written and passing — AC-AST-01…11 incl. 100/101 and 1,000/1,001 boundaries.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — AC-AST-01…11 pass.
+  - [ ] **T-02-5** Asset form UI without map (S-05) _(M2 Catalogue, 12 h)_
+    - [ ] Implement — one screen per D-04; location field is a slot filled by T-02-6.
+    - [ ] Components — form, counters, inline errors, status/category selects.
+    - [ ] Data — draft state in memory; unsaved-changes guard.
+    - [ ] Business/validation rules — same limits as server; messages from codes.
+    - [ ] Security — no HTML rendering of user text.
+    - [ ] Error/edge handling — 400 field errors mapped; network error keeps input.
+    - [ ] Tests written and passing — component tests for limits; E2E create happy path (map stubbed).
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — matches prototype behaviour; tests green.
+- [ ] **F-05 Asset editing**
+  - [ ] **T-02-7** Edit flow and version-conflict handling (UI + API) _(M2 Catalogue, 8 h)_
+    - [ ] Implement — form reused with prefilled values and `version`.
+    - [ ] Components — edit route, conflict panel (your values vs latest, re-apply, retry).
+    - [ ] Data — version carried in the form.
+    - [ ] Business/validation rules — proximity re-check only when location or category changed (via T-03-5).
+    - [ ] Security — Admin-only route.
+    - [ ] Error/edge handling — 409 keeps user input, shows latest, retry works (OI-ENG-05).
+    - [ ] Tests written and passing — AC-EDT-01…05 plus a two-browser conflict E2E.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — conflict scenario passes without data loss.
+- [ ] **F-06 Asset image**
+  - [ ] **T-03-11** Image service: pipeline, staging protocol, reconciler _(M3 Discovery, 14 h)_
+    - [ ] Implement — §5.3 pipeline and reconciler.
+    - [ ] Components — ImageService, FileStore, Reconciler hosted service.
+    - [ ] Data — images, files under random ids.
+    - [ ] Business/validation rules — JPG/PNG by real content, ≤ 5 MB, one per asset, replace/remove, soft-deleted → unreachable.
+    - [ ] Security — magic bytes, pixel cap, re-encode, authenticated serving, no path from user input.
+    - [ ] Error/edge handling — fail-injection tests at each step (disk full, DB failure, crash between steps) leave the old image valid and no permanent orphans after reconcile.
+    - [ ] Tests written and passing — AC-IMG-01…08 plus renamed non-image file and fault injection.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — fault-injection tests green.
+  - [ ] **T-03-12** Image UI and authenticated serving in form/details _(M3 Discovery, 6 h)_
+    - [ ] Implement — upload control in form, preview, remove, details view.
+    - [ ] Components — file input with client pre-check, error messages.
+    - [ ] Data — none.
+    - [ ] Business/validation rules — client check is advisory; server decides.
+    - [ ] Security — image served via authenticated URL; no `data:` persistence.
+    - [ ] Error/edge handling — asset saved but image failed → "retry upload" state.
+    - [ ] Tests written and passing — E2E upload, replace, remove, wrong type, too large.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — E2E green.
+- [ ] **F-07 Asset soft deletion**
+  - [ ] **T-02-8** Soft delete API + confirm dialog; hidden-everywhere tests _(M2 Catalogue, 6 h)_
+    - [ ] Implement — set `deleted_at`; global filter hides everywhere.
+    - [ ] Components — endpoint, confirm dialog (S-07).
+    - [ ] Data — assets.deleted_at; image retained but unreachable.
+    - [ ] Business/validation rules — hidden in list, map, search, dashboard, direct URL (404).
+    - [ ] Security — Admin-only; version check.
+    - [ ] Error/edge handling — double delete → 404/409 handled idempotently.
+    - [ ] Tests written and passing — AC-DEL-01…07.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — hidden-everywhere tests green.
+- [ ] **F-08 Asset list, search & filters**
+  - [ ] **T-03-1** Search normalization module, `name_search`, shared filter query builder _(M3 Discovery, 9 h)_
+    - [ ] Implement — §5.1 search key in Domain; one `AssetFilter` + builder (§5.6).
+    - [ ] Components — `SearchNormalizer`, `AssetQuery.Apply`.
+    - [ ] Data — `name_search` populated on write; backfill migration.
+    - [ ] Business/validation rules — BR-20 (name and number only, substring, literal specials), BR-21 range.
+    - [ ] Security — parameterized; LIKE wildcards escaped.
+    - [ ] Error/edge handling — empty query = no text filter.
+    - [ ] Tests written and passing — unit vectors from AC-LST-05 and prototype `logic.test.js`.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — vectors pass; builder used by list and map.
+  - [ ] **T-03-2** List API: pagination, ordering, date range _(M3 Discovery, 6 h)_
+    - [ ] Implement — §4.1 `/assets`, newest first, fixed page size 20.
+    - [ ] Components — endpoint, DTO.
+    - [ ] Data — assets join categories.
+    - [ ] Business/validation rules — inclusive Riyadh-day date range (§5.8); invalid range → 400.
+    - [ ] Security — read for all roles; no deleted rows.
+    - [ ] Error/edge handling — page beyond last → last page.
+    - [ ] Tests written and passing — AC-LST-01…15.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — AC-LST-01…15 pass.
+  - [ ] **T-03-3** List screen with shared URL filter state (S-02) _(M3 Discovery, 10 h)_
+    - [ ] Implement — S-02; URL query ↔ filters via `shared/filters`.
+    - [ ] Components — list/cards, filter bar, pager.
+    - [ ] Data — state in URL only.
+    - [ ] Business/validation rules — invalid range blocks request; page resets on filter change.
+    - [ ] Security — none beyond escaping.
+    - [ ] Error/edge handling — empty and error states.
+    - [ ] Tests written and passing — E2E: search `مدرسه`, filters, reload keeps state.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — list↔map link preserves filters.
+- [ ] **F-09 Location selection & KSA validation**
+  - [ ] **T-00-4** KSA boundary loader and validity check (§5.5) _(M0 Foundations, 5 h)_
+    - [ ] Implement — import the selected dataset (DEC-ENG-03) into `ksa_boundary`, store source/licence/version/sha256, run `ST_IsValid`/`ST_MakeValid` check, record result.
+    - [ ] Components — loader command, attribution text file.
+    - [ ] Data — `ksa_boundary` single multipolygon.
+    - [ ] Business/validation rules — `ST_Covers`, no buffer (§5.5).
+    - [ ] Security — checksum verified before load; file from a pinned URL/version.
+    - [ ] Error/edge handling — invalid geometry → load fails loudly; re-run replaces the row atomically.
+    - [ ] Tests written and passing — 20 known inside / 12 known outside places (list in `evals/boundary-source/compare.js`) assert correctly.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — loader reproducible; tests green; licence/attribution recorded.
+  - [ ] **T-02-4** Location validation service and GPS/manual contract _(M2 Catalogue, 5 h)_
+    - [ ] Implement — `ST_Covers` against `ksa_boundary` (§5.5); input rounding to 7 decimals. Depends only on the boundary data (T-00-4), not on the asset core, so the core can call it.
+    - [ ] Components — LocationValidator.
+    - [ ] Data — ksa_boundary.
+    - [ ] Business/validation rules — latitude/longitude ranges; outside → 422 `outside_ksa`; GPS and manual produce the same payload.
+    - [ ] Security — coordinates validated server-side regardless of client.
+    - [ ] Error/edge handling — missing boundary row → startup health failure (not "everything allowed").
+    - [ ] Tests written and passing — AC-LOC-01…09 plus the 32 known places.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — AC-LOC-01…09 pass.
+  - [ ] **T-02-6** Location picker component and map adapter _(M2 Catalogue, 12 h)_
+    - [ ] Implement — MapLibre behind `shared/map` adapter; pick mode, 10 m ring, same-category nearby markers (D-12).
+    - [ ] Components — `MapAdapter`, `LocationPicker`, GPS helper.
+    - [ ] Data — none persisted.
+    - [ ] Business/validation rules — GPS denied → message + manual pick; outside-KSA message from server code.
+    - [ ] Security — tile URL from config; no external calls beyond tile host.
+    - [ ] Error/edge handling — tile load failure shows a fallback notice, picking still works on a blank map.
+    - [ ] Tests written and passing — E2E with stubbed tiles; unit for adapter contract.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — picker works on desktop and phone viewport.
+- [ ] **F-10 Nearby-duplicate warning**
+  - [ ] **T-03-4** Proximity service and contract (§5.4) _(M2 Catalogue, 8 h)_
+    - [ ] Implement — §5.4 two-step query as a standalone service over the schema (fixtures inserted directly in tests); it does not depend on the asset service, which calls it in T-03-5.
+    - [ ] Components — `ProximityService`, `POST` behaviour via `acknowledgedNearby`.
+    - [ ] Data — assets GiST index.
+    - [ ] Business/validation rules — ≤ 10 m exact, same category, active only, exclude self; triggers: create, location change, category change.
+    - [ ] Security — no data about deleted assets exposed.
+    - [ ] Error/edge handling — acknowledged retry must re-check server-side (not trust the flag blindly for different coordinates).
+    - [ ] Tests written and passing — service-level integration tests with ±1 cm fixtures on the real DB image (acceptance scenarios are owned and run end-to-end by T-03-5).
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — boundary-distance tests pass on the real DB image; query plan uses the spatial index.
+  - [ ] **T-03-5** Proximity dialog integrated in create/edit (S-06) _(M2 Catalogue, 6 h)_
+    - [ ] Implement — S-06 on 409 `nearby_assets`.
+    - [ ] Components — dialog listing assets with distance; Cancel/Continue.
+    - [ ] Data — none.
+    - [ ] Business/validation rules — no reason field (D-05).
+    - [ ] Error/edge handling — list changed between check and continue → server re-validates.
+    - [ ] Tests written and passing — AC-PRX-01…10 end to end: create near a duplicate, edit-move, category change, acknowledgement, no reason field.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — AC-PRX-01…10 pass; edit and create flows both verified.
+- [ ] **F-11 Interactive map**
+  - [ ] **T-03-6** Map data API (same filters, compact, gzip) _(M3 Discovery, 6 h)_
+    - [ ] Implement — `/assets/map` with the same builder; compact `{id,lat,lon,status}`.
+    - [ ] Components — endpoint with response compression.
+    - [ ] Data — assets.
+    - [ ] Business/validation rules — same filters and result set as list (AC-LST-14).
+    - [ ] Security — same as list.
+    - [ ] Error/edge handling — large result still bounded (≤ 100,000 points hard cap, documented).
+    - [ ] Tests written and passing — set equality with list for random filters.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — equality test green.
+  - [ ] **T-03-7** Self-hosted vector tiles: extract, glyphs, style, attribution (study + packaging) _(M1 Access, 10 h)_
+    - [ ] Implement — evaluate and package per OI-ENG-02 criteria: licence/attribution, file size, Arabic label quality, resources, operability; produce a tile file for the Kingdom, glyphs, style; fallback = request client approval for a provider.
+    - [ ] Components — extraction script, style, glyph set, attribution text, runbook entry.
+    - [ ] Data — static tile file served with range requests.
+    - [ ] Business/validation rules — labels `ar`/`en` by UI language where available.
+    - [ ] Security — static files only; tile host in CSP.
+    - [ ] Error/edge handling — if criteria fail → stop and raise OI (no paid provider without approval).
+    - [ ] Tests written and passing — visual evidence (screenshots Riyadh/Jeddah), recorded file size and build time.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — evidence file committed; decision recorded as DEC-ENG.
+  - [ ] **T-03-8** Map screen: clusters, status markers, legend, selection (S-03) _(M3 Discovery, 14 h)_
+    - [ ] Implement — S-03; clustering per D-11; markers shape+glyph (D-03).
+    - [ ] Components — map view, legend, selection card, shared filter bar.
+    - [ ] Data — `/assets/map`.
+    - [ ] Business/validation rules — same filters as list; soft-deleted never shown.
+    - [ ] Security — none new.
+    - [ ] Error/edge handling — empty result state; tile failure notice.
+    - [ ] Tests written and passing — AC-MAP-01…07 (AC-MAP-06 measured in T-04-2).
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — E2E green on desktop and phone viewport.
+- [ ] **F-12 Asset details**
+  - [ ] **T-03-9** Asset details API + screen (S-04) _(M3 Discovery, 5 h)_
+    - [ ] Implement — S-04.
+    - [ ] Components — endpoint + screen.
+    - [ ] Data — asset + category + image URL.
+    - [ ] Business/validation rules — deleted/unknown → not found page.
+    - [ ] Security — Viewer sees no action buttons; API still enforces.
+    - [ ] Error/edge handling — missing image placeholder.
+    - [ ] Tests written and passing — AC-DTL-01…03.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — AC-DTL-01…03 pass.
+- [ ] **F-13 Dashboard**
+  - [ ] **T-03-10** Dashboard API + screen (S-08) _(M3 Discovery, 8 h)_
+    - [ ] Implement — one aggregate query per breakdown on non-deleted assets.
+    - [ ] Components — endpoint, tiles, bars.
+    - [ ] Data — assets, categories.
+    - [ ] Business/validation rules — FR-DSH-04 exclude soft-deleted; zero rows shown as 0.
+    - [ ] Security — read-only.
+    - [ ] Error/edge handling — category with only deleted assets shows 0.
+    - [ ] Tests written and passing — AC-DSH-01…06.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — AC-DSH-01…06 pass.
+- [ ] **F-14 Localization, RTL & responsive UI**
+  - [ ] **T-00-6** Frontend shell, i18n catalogs, RTL/LTR, API client, filter-state module _(M0 Foundations, 9 h)_
+    - [ ] Implement — §2.2 conventions; AR default RTL, EN LTR, switch on all screens including login; tokens from `design-system.md`.
+    - [ ] Components — router, `t()` catalogs, API client, `shared/filters` (parse/validate/serialize), UI primitives (button, field, dialog, toast).
+    - [ ] Data — language preference in `localStorage`.
+    - [ ] Business/validation rules — BR-21 range validation in `shared/filters`; digits are Western (D-02).
+    - [ ] Security — no tokens in `localStorage`; no HTML injection (React escaping only).
+    - [ ] Error/edge handling — API error code without catalog entry → generic message plus request id.
+    - [ ] Tests written and passing — unit for filters and catalog completeness (every code has AR and EN).
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — shell renders both directions; filter unit tests green.
+  - [ ] **T-04-5** AR/EN, RTL/LTR, phone and accessibility review and fixes _(M4 Quality, 12 h)_
+    - [ ] Implement — checklist per screen in AR/RTL, EN/LTR, desktop and phone; keyboard and contrast checks.
+    - [ ] Components — review notes, fixes.
+    - [ ] Business/validation rules — NFR-I18N, NFR-UX, D-03, D-09.
+    - [ ] Error/edge handling — defects logged as bugs with evidence.
+    - [ ] Tests written and passing — AC-I18N-01…06.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — checklist complete with screenshots.
+- [ ] **F-15 Security, authorization & logging**
+  - [ ] **T-01-2** Authorization policies, per-request user reload, security log _(M1 Access, 8 h)_
+    - [ ] Implement — deny-by-default policies; middleware loads user row each request.
+    - [ ] Components — policies `AdminOnly`, `Authenticated`; `SecurityEventLog` writer.
+    - [ ] Data — security_event_log (§5.7).
+    - [ ] Business/validation rules — deactivated/role-changed users get the new state on the next request (FR-USR-07).
+    - [ ] Security — no endpoint without an explicit policy (startup test fails otherwise).
+    - [ ] Error/edge handling — log write failure must not block the request but is surfaced in app logs.
+    - [ ] Tests written and passing — startup test enumerates endpoints; log excludes secrets (assert on sample).
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — all existing endpoints mapped to a policy.
+  - [ ] **T-01-6** Route × role authorization matrix tests _(M1 Access, 5 h)_
+    - [ ] Implement — generate the route × role × expected-status matrix from the endpoint table (§4.1).
+    - [ ] Components — integration test project.
+    - [ ] Data — one Admin, one Viewer, one anonymous client.
+    - [ ] Business/validation rules — Viewer cannot call any write endpoint (BR-07, BR-12).
+    - [ ] Security — also verifies unauthenticated access yields no data (AC-AUTH-08).
+    - [ ] Error/edge handling — new endpoint without an entry fails the test.
+    - [ ] Tests written and passing — harness self-tests (an endpoint without an entry fails).
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — harness runs in the pipeline; the scenarios AC-SEC-01…06 are owned and completed by T-04-6 once all API tasks exist.
+  - [ ] **T-04-6** Security test pass: authz, uploads, sessions _(M4 Quality, 9 h)_
+    - [ ] Implement — execute the matrix, upload abuse set, session tests, header checks.
+    - [ ] Components — test suites.
+    - [ ] Data — test accounts.
+    - [ ] Business/validation rules — §6 ASVS L1 mapping and the authorization matrix of T-01-6.
+    - [ ] Security — this is the task.
+    - [ ] Error/edge handling — findings become bugs.
+    - [ ] Tests written and passing — AC-SEC-01…06 against the full set of endpoints (harness from T-01-6 plus upload abuse and session tests).
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — report with all mandatory checks run (none skipped).
+- [ ] **F-16 Performance & scalability**
+  - [ ] **T-04-2** Performance harness and report on the documented environment _(M4 Quality, 12 h)_
+    - [ ] Implement — `03-test-and-delivery-plan.md` §1: repeated runs, median/p95, cold/warm, phone and desktop profiles.
+    - [ ] Components — harness scripts, report template with environment.
+    - [ ] Data — 10,000 dataset.
+    - [ ] Business/validation rules — targets from NFR-PERF-02/03 (+ proximity ≤ 1 s proposed).
+    - [ ] Error/edge handling — a target miss is reported as a miss.
+    - [ ] Tests written and passing — AC-PRF-01…04.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — report with recorded environment committed.
+  - [ ] **T-04-3** Scalability study (100,000 assets; study, not acceptance) _(M4 Quality, 6 h)_
+    - [ ] Implement — repeat T-04-2 at 100,000 assets; find the first bottleneck; propose next step.
+    - [ ] Components — same harness.
+    - [ ] Data — generated 100,000.
+    - [ ] Business/validation rules — study only; not an acceptance criterion (client decision).
+    - [ ] Tests written and passing — n/a — output is a report.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — report committed.
+  - [ ] **T-04-4** Concurrency study: parallel sessions, admin races _(M4 Quality, 6 h)_
+    - [ ] Implement — scripted parallel sessions (including 50) mixing reads and writes; race tests for last-Admin and OCC.
+    - [ ] Components — harness.
+    - [ ] Data — seeded users/assets.
+    - [ ] Business/validation rules — 50 is an account count, not a required concurrency (client decision).
+    - [ ] Error/edge handling — observed conflicts counted, none may corrupt data.
+    - [ ] Tests written and passing — n/a — output is a report with invariants checked.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — report committed.
+- [ ] **F-17 Test data**
+  - [ ] **T-04-1** Deterministic 10,000-asset generator incl. boundary cases _(M4 Quality, 8 h)_
+    - [ ] Implement — seeded generator; deterministic output.
+    - [ ] Components — CLI generator, documented parameters.
+    - [ ] Data — 10,000 assets; near-duplicate pairs ±1 cm around 10 m; soft-deleted rows; category used only by deleted assets; mixed AR/EN names; border-adjacent points.
+    - [ ] Business/validation rules — valid against all rules (passes the same validator).
+    - [ ] Security — synthetic data only.
+    - [ ] Error/edge handling — re-run replaces the previous synthetic set.
+    - [ ] Tests written and passing — AC-DAT-01…03.
+    - [ ] Code review by a human + documentation updated
+    - [ ] Acceptance evidence recorded — dataset loads in a documented time.
+
+## Gates
+- [ ] G3: Engineering Planning & Technical Specification (hard gate before Implementation) — recorded by a human only
+- [ ] G4: Implementation milestone review — recorded by a human only
+- [ ] G5: QA — recorded by a human only
+- [ ] G6: Release & Deployment — recorded by a human only

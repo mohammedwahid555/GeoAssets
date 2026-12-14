@@ -12,3 +12,4 @@ Start condition: G1 approved ✔ (2026-12-13) **and** Product Design submitted; 
 
 ## Delivered drafts (2026-12-13, G3 not approved)
 `01` technology study · `02` technical specification · `03` performance/test/delivery plan · `04` open items · `05` test-case matrix (generated: `node tools/gen-test-matrix.js`, freshness: `--check`) · `06` task breakdown · `07` Arabic approval package. Checks: `node tools/check-docs.js` now also verifies every FR/NFR is mapped in `02` and every feature has a task in `06`.
+- `09-implementation-tracker.md` — Epic → Feature → Task → Subtask checklist (generated; unticked until Implementation).
