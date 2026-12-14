@@ -25,7 +25,8 @@ public sealed class DbFixture : IAsyncLifetime
         {
             await c.OpenAsync();
             await Exec(c, $"""
-                DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='{AppRole}') THEN CREATE ROLE {AppRole} LOGIN PASSWORD '{AppPassword}' NOSUPERUSER NOCREATEDB NOCREATEROLE; END IF; END $$;
+                DO $$ BEGIN CREATE ROLE {AppRole} LOGIN PASSWORD '{AppPassword}' NOSUPERUSER NOCREATEDB NOCREATEROLE;
+                EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL; END $$;   -- several fixtures start in parallel: tolerate the race
                 """);
             await Exec(c, $"CREATE DATABASE {_dbName}");
         }
