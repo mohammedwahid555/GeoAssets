@@ -93,7 +93,7 @@ public class SchemaTests(DbFixture fx) : IClassFixture<DbFixture>
         var a = NewAsset(c.Id); a.DeletedAt = DateTimeOffset.UtcNow; db.Assets.Add(a); await db.SaveChangesAsync();
         var cid = c.Id; db.ChangeTracker.Clear();     // delete straight at the database: the constraint, not EF, must refuse
         var ex = await Assert.ThrowsAnyAsync<PostgresException>(() => db.Categories.Where(x => x.Id == cid).ExecuteDeleteAsync());
-        Assert.Equal("23503", ex.SqlState);
+        Assert.Equal("23001", ex.SqlState);   // ON DELETE RESTRICT raises restrict_violation 23001 (NO ACTION would raise 23503) — measured on PostGIS 18-3.7
     }
 
     [Fact]
