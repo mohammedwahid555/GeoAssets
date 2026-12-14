@@ -95,6 +95,7 @@ function run(root, opts = {}) {
   if (C.engineeringCoverage && eng.taskFile) {
     const tids = idsIn(eng.taskFile), fre = new RegExp(C.engineeringCoverage.featureIds || '^F-\\d+$');
     for (const id of defined) if (/^F-\d+$/.test(id) && fre.test(id) && !tids.has(id)) errors.push(`engineering: ${id} has no task in ${C.engineeringCoverage.taskFile}`);
+    for (const e of require('./plan-calc').readiness(eng.taskFile, { acIds: new Set([...defined].filter(i => /^AC-/.test(i))) })) errors.push('engineering: ' + e);
   }
   const n = re => [...defined].filter(i => re.test(i)).length;
   return { errors, warnings, counts: { files: files.length, ids: defined.size, features: n(/^F-\d+$/), scenarios: n(/^AC-/), screens: n(/^S-\d+$/) } };
@@ -121,6 +122,9 @@ function selftest(root) {
     ['screen without feature', t => fs.appendFileSync(path.join(t, C.designCoverage.file), '\n| S-99 | Orphan screen | none |\n'), /design: S-99 cites no feature/, {}]);
   if (C.engineeringCoverage) cases.push(
     ['requirement missing from technical spec', t => { const p = path.join(t, C.engineeringCoverage.specFile); fs.writeFileSync(p, read(p).replace(/FR-DSH-01/g, 'FR-xx').replace(/FR-DSH-01…04/g, 'x')); }, /engineering: FR-DSH-0\d is not mapped/, {}],
+    ['task too large to estimate', t => { const p = path.join(t, C.engineeringCoverage.taskFile); fs.writeFileSync(p, read(p).replace('| 3 | 4 | 6 | — | — |', '| 30 | 40 | 60 | — | — |')); }, /too large/, {}],
+    ['task without technical spec field', t => { const p = path.join(t, C.engineeringCoverage.taskFile); fs.writeFileSync(p, read(p).replace(/- \*\*Exceptions:\*\* [^\n]*/, '- **Exceptions:**')); }, /spec field "Exceptions" is missing/, {}],
+    ['acceptance scenario owned by no task', t => { const p = path.join(t, C.engineeringCoverage.taskFile); fs.writeFileSync(p, read(p).replace('AC-DSH-01…06', '—')); }, /AC-DSH-01 is not owned/, {}],
     ['feature without task', t => { const p = path.join(t, C.engineeringCoverage.taskFile); fs.writeFileSync(p, read(p).replace(/\bF-13\b/g, 'F-xx')); }, /engineering: F-13 has no task/, {}]);
   let failed = 0;
   const clean = run(root); console.log(`baseline: ${clean.errors.length === 0 ? 'clean' : 'NOT CLEAN: ' + clean.errors[0]}`); if (clean.errors.length) failed++;

@@ -1,0 +1,14 @@
+source | polygons | vertices | approx area km²
+Natural Earth 10m | 11 | 2368 | 1548227
+geoBoundaries gbOpen | 62 | 78508 | 1550891
+OSM relation 307584 (Nominatim) | 1 | 1810 | 1652723
+
+Known-place checks (20 inside, 12 outside):
+Natural Earth 10m: WRONG -> Jubail (should be inside); Al Wajh (should be inside)
+geoBoundaries gbOpen: all correct
+OSM relation 307584 (Nominatim): all correct
+
+Pairwise disagreement on a 0.25° grid (≈ 27.8 km cells; 2919 cells inside at least one source):
+Natural Earth 10m vs geoBoundaries gbOpen: 23 cells ≈ 16164 km² differ
+Natural Earth 10m vs OSM relation 307584 (Nominatim): 186 cells ≈ 130717 km² differ
+geoBoundaries gbOpen vs OSM relation 307584 (Nominatim): 171 cells ≈ 120176 km² differ

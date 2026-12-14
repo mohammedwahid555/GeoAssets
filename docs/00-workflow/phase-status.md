@@ -18,3 +18,6 @@ _None._
 
 ## Engineering Planning (2026-12-13)
 Started in parallel with the design visual review (DEC-36). Drafts: `docs/03-engineering-planning/01…04`. Document review: drafted; automated checks pass (requirement→design element, feature→task, test matrix 130/130). Decisions: OI-ENG-01…07 open. Human approval (G3): **not requested**. Implementation: **not started**.
+
+## Engineering Planning — round 5 update (2026-12-14)
+Client answers to OI-ENG-01…07 recorded (`03-engineering-planning/04`). Drafts v2: stack comparison incl. .NET/Oracle/Esri (recommendation changed to ASP.NET Core, pending client confirmation), shared technical specification, 42 task-level specs with three-point estimates and critical path, boundary-source evidence. Document review: automated checks pass (incl. task readiness). Business-decision completeness: OI-ENG-04 (confirm), 06, 08–11 open. Human approval (G3): **not recorded**. Implementation: **not started**.

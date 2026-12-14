@@ -62,3 +62,11 @@ Reading: the skill bought one extra defect for about +3.6% tokens and +22% time 
 - Dollar cost (owner must provide rates or `/cost`).
 - GitHub linkage in practice (issues, PRs, labels): `gh` is not installed here; the methodology is documented but not exercised.
 - Whether automated checks reduce client rework (needs more rounds).
+
+## 8. Round 5 entry (Engineering Planning completion, 2026-12-13 → 2026-12-14)
+| Item | Value |
+|---|---|
+| Output | stack study v2, shared spec v2, 42 task specs, `tools/plan-calc.js`, `tools/gen-test-matrix.js`, boundary-source evidence, skills updated, G3 package v2 |
+| Real measurements | `node tools/usage-report.js` after the commit (tokens; cost still needs owner rates) |
+| Note | one long boundary-grid comparison run exceeded the tool timeout and was stopped; its grid was coarsened (0.25°) — a limitation stated in DEC-ENG-03 |
+| Not claimed | no time/token saving is claimed from the new skill sections; no A/B has been run on them yet |

@@ -16,3 +16,6 @@ Phases, gates, hard/soft transition rules and per-phase exit criteria are define
    - Business decisions: complete / open items listed with owner
    - Human approval: not requested / pending / approved (by whom, when)
 5. Only a human records approval in `docs/00-workflow/phase-status.md`. Client answers approve specific decisions only. Never mark a gate approved yourself; never skip a hard gate.
+
+## Engineering Planning readiness (added after the G3 review round)
+Before reporting "document review: pass" for Engineering Planning, confirm — with evidence, not impression — that: every requirement maps to a design element; every feature has tasks; every acceptance scenario has exactly one owner task; every task has a complete technical-spec block and an estimate within the size limit; dependencies resolve and are acyclic; the generated test matrix is fresh; recommended choices cite checked sources and unverified items are labelled. Run `node tools/check-docs.js` and `node tools/plan-calc.js`. A passing check proves structure, not engineering soundness: still record what was not verified.
