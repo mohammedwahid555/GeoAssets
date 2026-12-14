@@ -3,7 +3,7 @@
 Project facts, phases, gates and language policy: **`project/PROJECT.md`** (read it first). Generic method: `docs/00-workflow/{WORKFLOW,PROJECT-TRACKING,AI-METHODOLOGY}.md`. Status: `docs/00-workflow/phase-status.md`.
 
 ## Current phase
-Phase 2 — Product Design (G1 approved 2026-12-13). Engineering Planning may start once Product Design is submitted, in parallel with the visual review. **No Implementation before explicit approval of Engineering Planning & Technical Specification (G3).**
+Phase 4 — Implementation (G1 approved 2026-12-13, G3 approved 2026-12-14). Work per `docs/03-engineering-planning/06-task-breakdown.md`; live tracking in GitHub issues (Epic #1). Measure actuals per task (`docs/00-workflow/time-and-efficiency-log.md`), checkpoints after M0 and M1. Engineering changes are documented with reason and impact; business-scope or approved-decision changes go back to the client; no Quality Gate is bypassed.
 
 ## Hard rules
 1. Respect the transition rules in `project/PROJECT.md` (BA approval mandatory before Design; Engineering Planning may start from submitted Design; Engineering Planning & Technical Specification approval mandatory before Implementation).

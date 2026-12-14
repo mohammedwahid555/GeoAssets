@@ -6,8 +6,8 @@ Three states are tracked separately (DEC-31). Only a human changes "Human approv
 |---|---|---|---|---|
 | 1 | Business Analysis | **PASS** | **Complete** (OI-19…OI-22 resolved, DEC-32…35) | **APPROVED by the client — 2026-12-13 (DEC-36)**; baseline tag `phase-1-approved` |
 | 2 | Product Design | in progress (started after G1) | — | — |
-| 3 | Engineering Planning & Technical Specification | not started (starts after Product Design is submitted; runs in parallel with the visual review) | — | — |
-| 4 | Implementation | not started (blocked by G3) | — | — |
+| 3 | Engineering Planning & Technical Specification | **PASS** (automated checks; AI-assisted review) | **Complete** (OI-ENG-01…11 answered) | **APPROVED by the client — 2026-12-14 (G3)**, message "موافق على اعتماد Engineering Planning & Technical Specifications — G3" |
+| 4 | Implementation | in progress — **started 2026-12-14** (M0) | — | G4 per milestone (not yet) |
 | 5 | QA | not started | — | — |
 | 6 | Release & Deployment | not started | — | — |
 
@@ -29,3 +29,6 @@ Client answers to OI-ENG-04/06/08/09/10/11 recorded; stack direction approved (A
 - Stack unchanged by client decision (ASP.NET Core + React + PostgreSQL/PostGIS + MapLibre).
 - `tools/github-bootstrap.js` now builds Epic → Feature → Task → Subtask (1 epic, 17 features, 42 tasks, 4 gates, 364 subtask checkboxes); dry-run verified. **GitHub issues are NOT created yet:** `gh` is not installed/authenticated on this machine (owner action; no stored credentials are used).
 - Offline copy committed: `docs/03-engineering-planning/09-implementation-tracker.md` (all boxes unticked; G3 not approved, Implementation not started).
+
+## G3 approved — Implementation started (2026-12-14)
+Client approved G3, the technology choices (ASP.NET Core, React, PostgreSQL/PostGIS, MapLibre), the AI-Assisted Delivery approach and selective parallel execution. Conditions recorded: measure actuals from the first task; **checkpoints after M0 and after M1 with re-calibration**; improve the method itself, not only the estimates; document any engineering change with reason and impact; business-scope or approved-decision changes go back to the client; no mandatory test counts as passed without evidence; no Bug closes before retest; no quality gate bypassed; no paid services without approval; boundary data licence/attribution to ship in the delivery package; tiles quality/Arabic labels/performance to be verified (alternative licensed options may be studied only if self-hosting is disproportionate). Live tracking: GitHub Epic #1 (features #2–#18, tasks #19–#60, gates #61–#64).

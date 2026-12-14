@@ -1,18 +1,27 @@
 name: docs-and-tests
-# Free resources only (public repository). Same commands as the local pipeline; run them locally to get the same evidence.
+# Free resources only (public repository). Same pipeline as local: node tools/ci.js
 on:
   push: { branches: [main] }
   pull_request:
 jobs:
-  checks:
+  pipeline:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
+    services:
+      postgis:
+        image: postgis/postgis:18-3.7          # pinned: PostgreSQL 18 + PostGIS 3.7 (DEC-ENG-14)
+        env: { POSTGRES_PASSWORD: ci-only-password }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      GEOASSETS_TEST_DB: Host=localhost;Port=5432;Username=postgres;Password=ci-only-password;Database=postgres
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: node tools/check-docs.js
-      - run: node tools/check-docs.js --selftest
-      - run: node tools/gen-test-matrix.js --check
-      - run: node tools/plan-calc.js docs/03-engineering-planning/06-task-breakdown.md --ai docs/03-engineering-planning/08-ai-assisted-delivery-plan.md
-      - run: node docs/02-product-design/prototype/logic.test.js
+        with: { node-version: 22 }
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - run: node tools/ci.js --selftest
+      - run: node tools/ci.js
