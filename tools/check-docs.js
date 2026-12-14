@@ -122,9 +122,10 @@ function selftest(root) {
     ['screen without feature', t => fs.appendFileSync(path.join(t, C.designCoverage.file), '\n| S-99 | Orphan screen | none |\n'), /design: S-99 cites no feature/, {}]);
   if (C.engineeringCoverage) cases.push(
     ['requirement missing from technical spec', t => { const p = path.join(t, C.engineeringCoverage.specFile); fs.writeFileSync(p, read(p).replace(/FR-DSH-01/g, 'FR-xx').replace(/FR-DSH-01…04/g, 'x')); }, /engineering: FR-DSH-0\d is not mapped/, {}],
-    ['task too large to estimate', t => { const p = path.join(t, C.engineeringCoverage.taskFile); fs.writeFileSync(p, read(p).replace('| 3 | 4 | 6 | — | — |', '| 30 | 40 | 60 | — | — |')); }, /too large/, {}],
+    ['task too large to estimate', t => { const p = path.join(t, C.engineeringCoverage.taskFile); fs.writeFileSync(p, read(p).replace('| 3 | 4 | 6 | — | — | — |', '| 30 | 40 | 60 | — | — | — |')); }, /too large/, {}],
     ['task without technical spec field', t => { const p = path.join(t, C.engineeringCoverage.taskFile); fs.writeFileSync(p, read(p).replace(/- \*\*Exceptions:\*\* [^\n]*/, '- **Exceptions:**')); }, /spec field "Exceptions" is missing/, {}],
     ['acceptance scenario owned by no task', t => { const p = path.join(t, C.engineeringCoverage.taskFile); fs.writeFileSync(p, read(p).replace('AC-DSH-01…06', '—')); }, /AC-DSH-01 is not owned/, {}],
+    ['release before QA', t => { const p = path.join(t, C.engineeringCoverage.taskFile); fs.writeFileSync(p, read(p).replace('| T-05-1, T-05-2 | — | — |\n| T-06-2', '| T-05-1 | — | — |\n| T-06-2')); }, /Release task T-06-1 does not depend on QA task T-05-2/, {}],
     ['feature without task', t => { const p = path.join(t, C.engineeringCoverage.taskFile); fs.writeFileSync(p, read(p).replace(/\bF-13\b/g, 'F-xx')); }, /engineering: F-13 has no task/, {}]);
   let failed = 0;
   const clean = run(root); console.log(`baseline: ${clean.errors.length === 0 ? 'clean' : 'NOT CLEAN: ' + clean.errors[0]}`); if (clean.errors.length) failed++;

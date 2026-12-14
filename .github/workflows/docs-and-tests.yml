@@ -1,0 +1,18 @@
+name: docs-and-tests
+# Free resources only (public repository). Same commands as the local pipeline; run them locally to get the same evidence.
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/check-docs.js
+      - run: node tools/check-docs.js --selftest
+      - run: node tools/gen-test-matrix.js --check
+      - run: node tools/plan-calc.js docs/03-engineering-planning/06-task-breakdown.md --ai docs/03-engineering-planning/08-ai-assisted-delivery-plan.md
+      - run: node docs/02-product-design/prototype/logic.test.js

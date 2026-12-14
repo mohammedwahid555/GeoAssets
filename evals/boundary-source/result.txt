@@ -1,7 +1,7 @@
-source | polygons | vertices | approx area km²
-Natural Earth 10m | 11 | 2368 | 1548227
-geoBoundaries gbOpen | 62 | 78508 | 1550891
-OSM relation 307584 (Nominatim) | 1 | 1810 | 1652723
+source | polygons | vertices
+Natural Earth 10m | 11 | 2368
+geoBoundaries gbOpen | 62 | 78508
+OSM relation 307584 (Nominatim) | 1 | 1810
 
 Known-place checks (20 inside, 12 outside):
 Natural Earth 10m: WRONG -> Jubail (should be inside); Al Wajh (should be inside)

@@ -1,56 +1,58 @@
 # 06 — Task Breakdown and Task-Level Technical Specifications (draft v2)
 
-Status: **DRAFT v2 for G3 — not approved; no implementation before G3.** Shared specifications live in `02-technical-specification.md` (referenced as `§n`); this file does not repeat them. Each task is one GitHub issue, small enough to estimate (planning cap: likely ≤ 16 h, pessimistic ≤ 22 h), owned by one feature; each acceptance scenario is owned by exactly one task (`AC` column); test cases are the generated `05-test-case-matrix.md`.
+Status: **DRAFT v2 for G3 — not approved; no implementation before G3.** Shared specifications live in `02-technical-specification.md` (referenced as `§n`); this file does not repeat them. Each task is one GitHub issue: single responsibility, independently estimable and verifiable, owned by one feature; each acceptance scenario is owned by exactly one task (`AC` column); test cases are the generated `05-test-case-matrix.md`. **Numeric size caps are a project setting** (`project/check-docs.config.json → taskLimits`, currently likely ≤ 16 h / pessimistic ≤ 22 h for the traditional baseline) and are not a rule of the method; for the AI-assisted plan the split rule is the qualitative one above plus review size (a task whose diff a human cannot review in one sitting is split).
 
-**Estimates:** hours of focused engineering for one experienced developer-equivalent, **including the unit/integration tests written with the task**, excluding QA execution, bug-fix, retest and release (those are separate rows below). Three-point values (O = optimistic, M = likely, P = pessimistic); `node tools/plan-calc.js` computes PERT means, the critical path and the totals from this table. They are **planning estimates, not measurements**; M0 actuals (`tools/worklog.js`) re-baseline them. AI-assisted wall-clock time is not estimated here: it is measured, not assumed.
+**Estimates (Traditional Development Baseline — kept for the final comparison):** hours of focused engineering for one experienced developer **without AI assistance**, including the unit/integration tests written with the task, excluding QA execution, bug-fix, retest and release (separate rows). Three-point values (O/M/P); `node tools/plan-calc.js` computes PERT means and paths. They are **planning estimates, not measurements**. The AI-assisted plan is a separate document (`08-ai-assisted-delivery-plan.md`) built on the same tasks, types and dependencies.
+
+**Dependencies are of two kinds:** *Code deps* — what must exist before the code of this task can be written (schemas, contracts, services it calls); *Completion deps* — what must be finished before the task's feature/AC can be integrated, tested and declared done (e.g. a picker needs real tiles to be done, but not to be coded). `plan-calc` reports the **build path** (code deps only) and the **completion path** (all deps plus bug-fix and retest). **Types:** A routine API/CRUD/scaffold · B UI screen from the agreed design · C complex logic (spatial, concurrency, security, pipelines) · D study/measurement · E review/QA execution · F documentation/packaging. Release tasks may not start before all QA tasks, bug-fix and retest (`plan-calc` enforces it).
 
 ## 1. Task table (machine-read by `tools/plan-calc.js`)
-| ID | Feature | MS | Title | O | M | P | Depends on | AC |
-|---|---|---|---|---|---|---|---|---|
-| T-00-1 | — | M0 | Solution skeleton, build, config, health endpoint | 3 | 4 | 6 | — | — |
-| T-00-2 | — | M0 | Local and CI pipeline (build, tests with PostGIS, docs checks) | 4 | 6 | 10 | T-00-1 | — |
-| T-00-3 | — | M0 | Database foundation: PostGIS image, migrations, schema §3 | 5 | 8 | 12 | T-00-1 | — |
-| T-00-4 | F-09 | M0 | KSA boundary loader and validity check (§5.5) | 3 | 5 | 8 | T-00-3 | — |
-| T-00-5 | F-01 | M0 | First-Admin bootstrap command | 2 | 3 | 5 | T-00-3 | — |
-| T-00-6 | F-14 | M0 | Frontend shell, i18n catalogs, RTL/LTR, API client, filter-state module | 6 | 9 | 14 | T-00-1 | — |
-| T-01-1 | F-01 | M1 | Sessions, login/logout API, hashing, rate limiting | 8 | 12 | 18 | T-00-3 | AC-AUTH-01…09 |
-| T-01-2 | F-15 | M1 | Authorization policies, per-request user reload, security log | 5 | 8 | 12 | T-01-1 | — |
-| T-01-3 | F-01 | M1 | Login screen and route guards (S-01, S-13) | 4 | 6 | 9 | T-00-6, T-01-1 | — |
-| T-01-4 | F-02 | M1 | Users API: create, edit, role, activate, reset password | 8 | 12 | 18 | T-01-2 | AC-USR-01…12 |
-| T-01-5 | F-02 | M1 | Users screens (S-11, S-12) | 6 | 9 | 14 | T-01-3, T-01-4 | — |
-| T-01-6 | F-15 | M1 | Route × role authorization matrix tests | 3 | 5 | 8 | T-01-4 | AC-SEC-01…06 |
-| T-02-1 | F-03 | M2 | Categories API with category key and FK RESTRICT | 5 | 8 | 12 | T-01-2 | AC-CAT-01…09 |
-| T-02-2 | F-03 | M2 | Categories screens (S-09, S-10) | 4 | 6 | 9 | T-02-1, T-01-3 | — |
-| T-02-3 | F-04 | M2 | Asset core: validation, number, create/update with OCC, soft-delete filter | 8 | 12 | 18 | T-02-1, T-00-4 | AC-AST-01…11 |
-| T-02-4 | F-09 | M2 | Location validation service and GPS/manual contract | 3 | 5 | 8 | T-02-3 | AC-LOC-01…09 |
-| T-02-5 | F-04 | M2 | Asset form UI without map (S-05) | 8 | 12 | 18 | T-02-3, T-00-6 | — |
-| T-02-6 | F-09 | M2 | Location picker component and map adapter | 8 | 12 | 18 | T-02-4, T-02-5 | — |
-| T-02-7 | F-05 | M2 | Edit flow and version-conflict handling (UI + API) | 5 | 8 | 12 | T-02-5 | AC-EDT-01…05 |
-| T-02-8 | F-07 | M2 | Soft delete API + confirm dialog; hidden-everywhere tests | 4 | 6 | 9 | T-02-3 | AC-DEL-01…07 |
-| T-03-1 | F-08 | M3 | Search normalization module, `name_search`, shared filter query builder | 6 | 9 | 14 | T-02-3 | — |
-| T-03-2 | F-08 | M3 | List API: pagination, ordering, date range | 4 | 6 | 9 | T-03-1 | AC-LST-01…15 |
-| T-03-3 | F-08 | M3 | List screen with shared URL filter state (S-02) | 7 | 10 | 15 | T-03-2, T-00-6 | — |
-| T-03-4 | F-10 | M3 | Proximity service and contract (§5.4) | 5 | 8 | 12 | T-02-3 | AC-PRX-01…10 |
-| T-03-5 | F-10 | M3 | Proximity dialog integrated in create/edit (S-06) | 4 | 6 | 9 | T-03-4, T-02-6 | — |
-| T-03-6 | F-11 | M3 | Map data API (same filters, compact, gzip) | 4 | 6 | 10 | T-03-1 | — |
-| T-03-7 | F-11 | M3 | Self-hosted vector tiles: extract, glyphs, style, attribution (study + packaging) | 6 | 10 | 20 | T-00-1 | — |
-| T-03-8 | F-11 | M3 | Map screen: clusters, status markers, legend, selection (S-03) | 10 | 14 | 22 | T-03-6, T-03-7, T-03-3 | AC-MAP-01…07 |
-| T-03-9 | F-12 | M3 | Asset details API + screen (S-04) | 3 | 5 | 8 | T-02-3 | AC-DTL-01…03 |
-| T-03-10 | F-13 | M3 | Dashboard API + screen (S-08) | 5 | 8 | 12 | T-02-8 | AC-DSH-01…06 |
-| T-03-11 | F-06 | M3 | Image service: pipeline, staging protocol, reconciler | 10 | 14 | 22 | T-02-3 | AC-IMG-01…08 |
-| T-03-12 | F-06 | M3 | Image UI and authenticated serving in form/details | 4 | 6 | 9 | T-03-11, T-02-5, T-03-9 | — |
-| T-04-1 | F-17 | M4 | Deterministic 10,000-asset generator incl. boundary cases | 5 | 8 | 12 | T-02-8, T-00-4 | AC-DAT-01…03 |
-| T-04-2 | F-16 | M4 | Performance harness and report on the documented environment | 8 | 12 | 18 | T-04-1, T-03-8 | AC-PRF-01…04 |
-| T-04-3 | F-16 | M4 | Scalability study (100,000 assets; study, not acceptance) | 4 | 6 | 10 | T-04-2 | — |
-| T-04-4 | F-16 | M4 | Concurrency study: parallel sessions, admin races | 4 | 6 | 10 | T-01-4, T-02-7 | — |
-| T-04-5 | F-14 | M4 | AR/EN, RTL/LTR, phone and accessibility review and fixes | 8 | 12 | 18 | T-03-8, T-03-12 | AC-I18N-01…06 |
-| T-04-6 | F-15 | M4 | Security test pass: authz, uploads, sessions | 6 | 9 | 14 | T-03-12 | — |
-| T-05-1 | — | QA | QA execution, functional test cases (95: AUTH, USR, CAT, AST, EDT, DEL, IMG, LST, LOC, PRX) | 10 | 14 | 20 | T-03-12, T-03-5, T-02-7 | — |
-| T-05-2 | — | QA | QA execution, cross-cutting test cases (35: MAP, DTL, DSH, I18N, SEC, PRF, DAT) | 9 | 12 | 18 | T-04-2, T-04-5, T-04-6 | — |
-| T-06-1 | — | Release | Packaging (Compose), runbook, seed, release notes, G6 evidence | 6 | 9 | 14 | T-05-1, T-05-2 | — |
-| T-06-2 | — | Release | Minimal operator and user guide (AR/EN) | 4 | 6 | 10 | T-05-1, T-05-2 | — |
+| ID | Feature | MS | Type | Title | O | M | P | Code deps | Completion deps | AC |
+|---|---|---|---|---|---|---|---|---|---|---|
+| T-00-1 | — | M0 | A | Solution skeleton, build, config, health endpoint | 3 | 4 | 6 | — | — | — |
+| T-00-2 | — | M0 | A | Local and CI pipeline (build, tests with PostGIS, docs checks) | 4 | 6 | 10 | T-00-1 | — | — |
+| T-00-3 | — | M0 | A | Database foundation: PostGIS image, migrations, schema §3 | 5 | 8 | 12 | T-00-1 | — | — |
+| T-00-4 | F-09 | M0 | C | KSA boundary loader and validity check (§5.5) | 3 | 5 | 8 | T-00-3 | — | — |
+| T-00-5 | F-01 | M1 | A | First-Admin bootstrap command | 2 | 3 | 5 | T-01-1 | — | — |
+| T-00-6 | F-14 | M0 | B | Frontend shell, i18n catalogs, RTL/LTR, API client, filter-state module | 6 | 9 | 14 | T-00-1 | — | — |
+| T-01-1 | F-01 | M1 | C | Sessions, login/logout API, hashing, rate limiting | 8 | 12 | 18 | T-00-3 | — | AC-AUTH-01…09 |
+| T-01-2 | F-15 | M1 | C | Authorization policies, per-request user reload, security log | 5 | 8 | 12 | T-01-1 | — | — |
+| T-01-3 | F-01 | M1 | B | Login screen and route guards (S-01, S-13) | 4 | 6 | 9 | T-00-6, T-01-1 | T-01-2 | — |
+| T-01-4 | F-02 | M1 | C | Users API: create, edit, role, activate, reset password | 8 | 12 | 18 | T-01-2 | T-01-1 | AC-USR-01…12 |
+| T-01-5 | F-02 | M1 | B | Users screens (S-11, S-12) | 6 | 9 | 14 | T-01-3, T-01-4 | — | — |
+| T-01-6 | F-15 | M1 | C | Route × role authorization matrix tests | 3 | 5 | 8 | T-01-2 | — | — |
+| T-02-1 | F-03 | M2 | A | Categories API with category key and FK RESTRICT | 5 | 8 | 12 | T-01-2 | — | AC-CAT-01…09 |
+| T-02-2 | F-03 | M2 | B | Categories screens (S-09, S-10) | 4 | 6 | 9 | T-02-1, T-01-3 | — | — |
+| T-02-3 | F-04 | M2 | C | Asset core: validation, number, create/update with OCC, soft-delete filter | 8 | 12 | 18 | T-02-1, T-02-4 | — | AC-AST-01…11 |
+| T-02-4 | F-09 | M2 | C | Location validation service and GPS/manual contract | 3 | 5 | 8 | T-00-4 | — | AC-LOC-01…09 |
+| T-02-5 | F-04 | M2 | B | Asset form UI without map (S-05) | 8 | 12 | 18 | T-02-3, T-00-6 | T-02-1 | — |
+| T-02-6 | F-09 | M2 | B | Location picker component and map adapter | 8 | 12 | 18 | T-02-4, T-02-5 | T-03-7 | — |
+| T-02-7 | F-05 | M2 | B | Edit flow and version-conflict handling (UI + API) | 5 | 8 | 12 | T-02-5 | — | AC-EDT-01…05 |
+| T-02-8 | F-07 | M2 | A | Soft delete API + confirm dialog; hidden-everywhere tests | 4 | 6 | 9 | T-02-3 | — | AC-DEL-01…07 |
+| T-03-1 | F-08 | M3 | C | Search normalization module, `name_search`, shared filter query builder | 6 | 9 | 14 | T-02-3 | — | — |
+| T-03-2 | F-08 | M3 | A | List API: pagination, ordering, date range | 4 | 6 | 9 | T-03-1 | — | AC-LST-01…15 |
+| T-03-3 | F-08 | M3 | B | List screen with shared URL filter state (S-02) | 7 | 10 | 15 | T-03-2, T-00-6 | — | — |
+| T-03-4 | F-10 | M2 | C | Proximity service and contract (§5.4) | 5 | 8 | 12 | T-00-3 | — | — |
+| T-03-5 | F-10 | M2 | B | Proximity dialog integrated in create/edit (S-06) | 4 | 6 | 9 | T-03-4, T-02-6 | T-02-3, T-02-7 | AC-PRX-01…10 |
+| T-03-6 | F-11 | M3 | A | Map data API (same filters, compact, gzip) | 4 | 6 | 10 | T-03-1 | — | — |
+| T-03-7 | F-11 | M1 | D | Self-hosted vector tiles: extract, glyphs, style, attribution (study + packaging) | 6 | 10 | 20 | T-00-1 | — | — |
+| T-03-8 | F-11 | M3 | B | Map screen: clusters, status markers, legend, selection (S-03) | 10 | 14 | 22 | T-02-6, T-03-6, T-03-3 | T-03-7 | AC-MAP-01…07 |
+| T-03-9 | F-12 | M3 | B | Asset details API + screen (S-04) | 3 | 5 | 8 | T-02-3 | — | AC-DTL-01…03 |
+| T-03-10 | F-13 | M3 | A | Dashboard API + screen (S-08) | 5 | 8 | 12 | T-02-8 | — | AC-DSH-01…06 |
+| T-03-11 | F-06 | M3 | C | Image service: pipeline, staging protocol, reconciler | 10 | 14 | 22 | T-02-3, T-00-3 | T-02-8 | AC-IMG-01…08 |
+| T-03-12 | F-06 | M3 | B | Image UI and authenticated serving in form/details | 4 | 6 | 9 | T-03-11, T-02-5 | T-03-9 | — |
+| T-04-1 | F-17 | M4 | C | Deterministic 10,000-asset generator incl. boundary cases | 5 | 8 | 12 | T-02-3, T-00-4 | T-02-8, T-02-1 | AC-DAT-01…03 |
+| T-04-2 | F-16 | M4 | D | Performance harness and report on the documented environment | 8 | 12 | 18 | T-04-1 | T-03-8, T-03-2, T-03-5 | AC-PRF-01…04 |
+| T-04-3 | F-16 | M4 | D | Scalability study (100,000 assets; study, not acceptance) | 4 | 6 | 10 | T-04-2 | — | — |
+| T-04-4 | F-16 | M4 | D | Concurrency study: parallel sessions, admin races | 4 | 6 | 10 | T-01-4, T-02-7 | — | — |
+| T-04-5 | F-14 | M4 | E | AR/EN, RTL/LTR, phone and accessibility review and fixes | 8 | 12 | 18 | T-00-6 | T-03-8, T-03-12, T-03-10, T-03-3, T-01-5, T-02-2 | AC-I18N-01…06 |
+| T-04-6 | F-15 | M4 | C | Security test pass: authz, uploads, sessions | 6 | 9 | 14 | T-01-6 | T-01-4, T-02-1, T-02-3, T-02-8, T-03-2, T-03-6, T-03-9, T-03-10, T-03-11 | AC-SEC-01…06 |
+| T-05-1 | — | QA | E | QA execution, functional test cases (95: AUTH, USR, CAT, AST, EDT, DEL, IMG, LST, LOC, PRX) | 10 | 14 | 20 | — | T-03-12, T-03-5, T-02-7, T-02-8, T-03-2, T-01-4, T-02-1, T-02-4, T-04-1, T-00-2, T-00-5 | — |
+| T-05-2 | — | QA | E | QA execution, cross-cutting test cases (35: MAP, DTL, DSH, I18N, SEC, PRF, DAT) | 9 | 12 | 18 | — | T-04-2, T-04-5, T-04-6, T-03-8, T-03-10, T-03-9, T-04-3, T-04-4 | — |
+| T-06-1 | — | Release | F | Packaging (Compose), runbook, seed, release notes, G6 evidence | 6 | 9 | 14 | T-05-1, T-05-2 | — | — |
+| T-06-2 | — | Release | F | Minimal operator and user guide (AR/EN) | 4 | 6 | 10 | T-05-1, T-05-2 | — | — |
 
-**Allowances (assumptions, calibrated with M0–M1 actuals):** bug-fix = 25 % of implementation hours; retest = 30 % of bug-fix hours; each reopened bug follows `PROJECT-TRACKING` §4 (no auto-close). `tools/plan-calc.js` applies them.
+**Allowances (assumptions, calibrated with actuals):** bug-fix = 25 % of implementation hours; retest = 30 % of bug-fix hours; inserted by `plan-calc` as tasks `T-05-F` and `T-05-R` between QA and Release. Bugs follow `PROJECT-TRACKING` §4 (no auto-close).
 
 ## 2. Task specifications
 Fields: **Approach · Components · Data · Rules · Security · Exceptions · Tests · Done**. "n/a" needs a reason.
@@ -172,8 +174,8 @@ Fields: **Approach · Components · Data · Rules · Security · Exceptions · T
 - **Rules:** Viewer cannot call any write endpoint (BR-07, BR-12).
 - **Security:** also verifies unauthenticated access yields no data (AC-AUTH-08).
 - **Exceptions:** new endpoint without an entry fails the test.
-- **Tests:** AC-SEC-01…06.
-- **Done:** matrix complete for current endpoints; later tasks extend it.
+- **Tests:** harness self-tests (an endpoint without an entry fails).
+- **Done:** harness runs in the pipeline; the scenarios AC-SEC-01…06 are owned and completed by T-04-6 once all API tasks exist.
 
 ### T-02-1 — Categories API
 - **Approach:** §5.1 category key, §5.2 delete.
@@ -196,7 +198,7 @@ Fields: **Approach · Components · Data · Rules · Security · Exceptions · T
 - **Done:** E2E green.
 
 ### T-02-3 — Asset core
-- **Approach:** AssetService with one transaction per use case; global filter for soft delete.
+- **Approach:** AssetService with one transaction per use case; global filter for soft delete; calls LocationValidator (T-02-4) before saving; the proximity check and acknowledgement flow are wired in T-03-5 using the service of T-03-4 (so this task completes functionally before proximity, and `POST/PATCH` accept `acknowledgedNearby` from the start).
 - **Components:** Domain `AssetValidator`, `AssetService`, endpoints create/update/get.
 - **Data:** assets, number sequence, `name_search`.
 - **Rules:** name 1–100 and notes ≤ 1000 counted in code points after trim; status enum; category required; registration date server-set; number immutable; server re-checks KSA (calls T-02-4).
@@ -206,7 +208,7 @@ Fields: **Approach · Components · Data · Rules · Security · Exceptions · T
 - **Done:** AC-AST-01…11 pass.
 
 ### T-02-4 — Location validation service
-- **Approach:** `ST_Covers` against `ksa_boundary` (§5.5); input rounding to 7 decimals.
+- **Approach:** `ST_Covers` against `ksa_boundary` (§5.5); input rounding to 7 decimals. Depends only on the boundary data (T-00-4), not on the asset core, so the core can call it.
 - **Components:** LocationValidator.
 - **Data:** ksa_boundary.
 - **Rules:** latitude/longitude ranges; outside → 422 `outside_ksa`; GPS and manual produce the same payload.
@@ -286,14 +288,14 @@ Fields: **Approach · Components · Data · Rules · Security · Exceptions · T
 - **Done:** list↔map link preserves filters.
 
 ### T-03-4 — Proximity service
-- **Approach:** §5.4 two-step query.
+- **Approach:** §5.4 two-step query as a standalone service over the schema (fixtures inserted directly in tests); it does not depend on the asset service, which calls it in T-03-5.
 - **Components:** `ProximityService`, `POST` behaviour via `acknowledgedNearby`.
 - **Data:** assets GiST index.
 - **Rules:** ≤ 10 m exact, same category, active only, exclude self; triggers: create, location change, category change.
 - **Security:** no data about deleted assets exposed.
 - **Exceptions:** acknowledged retry must re-check server-side (not trust the flag blindly for different coordinates).
-- **Tests:** AC-PRX-01…10 with ±1 cm fixtures.
-- **Done:** AC-PRX-01…10 pass on the real DB image.
+- **Tests:** service-level integration tests with ±1 cm fixtures on the real DB image (acceptance scenarios are owned and run end-to-end by T-03-5).
+- **Done:** boundary-distance tests pass on the real DB image; query plan uses the spatial index.
 
 ### T-03-5 — Proximity dialog
 - **Approach:** S-06 on 409 `nearby_assets`.
@@ -302,8 +304,8 @@ Fields: **Approach · Components · Data · Rules · Security · Exceptions · T
 - **Rules:** no reason field (D-05).
 - **Security:** n/a (no new data).
 - **Exceptions:** list changed between check and continue → server re-validates.
-- **Tests:** E2E create near duplicate, edit move, category change.
-- **Done:** E2E green.
+- **Tests:** AC-PRX-01…10 end to end: create near a duplicate, edit-move, category change, acknowledgement, no reason field.
+- **Done:** AC-PRX-01…10 pass; edit and create flows both verified.
 
 ### T-03-6 — Map data API
 - **Approach:** `/assets/map` with the same builder; compact `{id,lat,lon,status}`.
@@ -432,7 +434,7 @@ Fields: **Approach · Components · Data · Rules · Security · Exceptions · T
 - **Rules:** §6 ASVS L1 mapping and the authorization matrix of T-01-6.
 - **Security:** this is the task.
 - **Exceptions:** findings become bugs.
-- **Tests:** extends AC-SEC-01…06 evidence.
+- **Tests:** AC-SEC-01…06 against the full set of endpoints (harness from T-01-6 plus upload abuse and session tests).
 - **Done:** report with all mandatory checks run (none skipped).
 
 ### T-05-1 — QA execution, functional

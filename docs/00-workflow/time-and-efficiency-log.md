@@ -70,3 +70,11 @@ Reading: the skill bought one extra defect for about +3.6% tokens and +22% time 
 | Real measurements | `node tools/usage-report.js` after the commit (tokens; cost still needs owner rates) |
 | Note | one long boundary-grid comparison run exceeded the tool timeout and was stopped; its grid was coarsened (0.25°) — a limitation stated in DEC-ENG-03 |
 | Not claimed | no time/token saving is claimed from the new skill sections; no A/B has been run on them yet |
+
+## 9. Round 6 entry (G3 finalization, 2026-12-14)
+| Item | Value |
+|---|---|
+| Output | dependency review (code vs completion), release-after-QA rule, AI-assisted delivery plan with calibration rule, CI workflow, boundary licence clarification and corrected evidence, skills/method updates |
+| Correction made | boundary comparison reported absolute areas from a crude formula that contradicted the dataset's metadata; removed and the script re-run |
+| Not claimed | no saving from AI assistance: the AI plan is a hypothesis; baseline 469 h vs AI plan are not compared until calibrated with actuals |
+| Measurements | `node tools/usage-report.js` (tokens), `tools/worklog.js` for time — cost still needs owner rates |

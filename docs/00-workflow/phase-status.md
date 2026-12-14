@@ -21,3 +21,6 @@ Started in parallel with the design visual review (DEC-36). Drafts: `docs/03-eng
 
 ## Engineering Planning — round 5 update (2026-12-14)
 Client answers to OI-ENG-01…07 recorded (`03-engineering-planning/04`). Drafts v2: stack comparison incl. .NET/Oracle/Esri (recommendation changed to ASP.NET Core, pending client confirmation), shared technical specification, 42 task-level specs with three-point estimates and critical path, boundary-source evidence. Document review: automated checks pass (incl. task readiness). Business-decision completeness: OI-ENG-04 (confirm), 06, 08–11 open. Human approval (G3): **not recorded**. Implementation: **not started**.
+
+## Engineering Planning — round 6 update (2026-12-14)
+Client answers to OI-ENG-04/06/08/09/10/11 recorded; stack direction approved (ASP.NET Core + React + PostgreSQL/PostGIS + MapLibre). Dependencies reviewed (code vs completion, Release after QA/bug-fix/retest enforced by tooling), Traditional Development Baseline kept, AI-Assisted Delivery Plan added (`08`, hypothesis to calibrate after M0 tasks T-00-1…T-00-6). Document review: automated structural checks pass. Business-decision completeness: no open client items in this phase. Human approval (G3): **not recorded — requested via `07-g3-approval-package.ar.md`**. Implementation: **not started**.
