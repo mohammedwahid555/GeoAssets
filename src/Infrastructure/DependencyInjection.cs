@@ -23,6 +23,8 @@ public static class DependencyInjection
         s.AddScoped<EfSecurityLog>();
         s.AddScoped<ISecurityLog>(sp => new ResilientSecurityLog(sp.GetRequiredService<EfSecurityLog>(), sp.GetRequiredService<Microsoft.Extensions.Logging.ILogger<ResilientSecurityLog>>()));
         s.AddScoped<IFirstAdminStore, EfFirstAdminStore>();
+        s.AddScoped<GeoAssets.Application.Users.IUserAdminStore, EfUserAdminStore>();
+        s.AddScoped<GeoAssets.Application.Users.UserService>();
         s.AddScoped<BootstrapAdminService>();
         s.AddSingleton(new AuthOptions
         {

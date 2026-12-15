@@ -21,6 +21,7 @@ public static class ApiSetup
         services.AddAuthentication(AuthConstants.Scheme).AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>(AuthConstants.Scheme, null);
         services.AddGeoAssetsPolicies();   // deny by default + named policies (Authenticated, AdminOnly)
         services.AddSingleton<IEndpointModule, AuthEndpoints>();
+        services.AddSingleton<IEndpointModule, UserEndpoints>();
         return services;
     }
 
