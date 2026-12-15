@@ -50,7 +50,8 @@ public static class CsrfMiddleware
     public static IApplicationBuilder UseCsrfProtection(this IApplicationBuilder app) => app.Use(async (ctx, next) =>
     {
         var unsafeMethod = !(HttpMethods.IsGet(ctx.Request.Method) || HttpMethods.IsHead(ctx.Request.Method) || HttpMethods.IsOptions(ctx.Request.Method));
-        if (unsafeMethod && ctx.User.Identity?.IsAuthenticated == true && ctx.Items[AuthConstants.SessionTokenItem] is string token)
+        if (unsafeMethod && !ctx.Request.Path.Equals("/auth/login", StringComparison.OrdinalIgnoreCase)   // login is the one unauthenticated state change: a stale cookie must not block it
+            && ctx.User.Identity?.IsAuthenticated == true && ctx.Items[AuthConstants.SessionTokenItem] is string token)
         {
             var sent = ctx.Request.Headers[AuthConstants.CsrfHeader].ToString();
             if (!System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(System.Text.Encoding.UTF8.GetBytes(sent), System.Text.Encoding.UTF8.GetBytes(Csrf.TokenFor(token))))

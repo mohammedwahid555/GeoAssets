@@ -156,8 +156,8 @@ public class AuthApiTests(DbFixture fx) : IClassFixture<DbFixture>, IDisposable
     public async Task Session_ends_after_12_hours_even_when_active()
     {
         var u = await Seed.UserAsync(fx); var c = NewClient(); await Login(c, u.Username, Seed.Password);
-        for (var i = 0; i < 12; i++) { _factory.Clock.Advance(TimeSpan.FromMinutes(59)); Assert.Equal(HttpStatusCode.OK, (await c.GetAsync("/me")).StatusCode); }   // 11 h 48 m, always active
-        _factory.Clock.Advance(TimeSpan.FromMinutes(20));
+        for (var i = 0; i < 28; i++) { _factory.Clock.Advance(TimeSpan.FromMinutes(25)); Assert.Equal(HttpStatusCode.OK, (await c.GetAsync("/me")).StatusCode); }   // 11 h 40 m, never idle for 30 min
+        _factory.Clock.Advance(TimeSpan.FromMinutes(25));                                                     // 12 h 05 m: absolute limit reached although the session was active
         Assert.Equal(HttpStatusCode.Unauthorized, (await c.GetAsync("/me")).StatusCode);
     }
 
