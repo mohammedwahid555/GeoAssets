@@ -4,6 +4,7 @@ using GeoAssets.Application.Auth;
 using GeoAssets.Domain.Entities;
 using GeoAssets.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using Npgsql;
 
 namespace GeoAssets.Infrastructure.Auth;
@@ -77,6 +78,17 @@ public sealed class EfLoginAttemptStore(GeoAssetsDbContext db) : ILoginAttemptSt
     }
 
     public async Task ResetAsync(string key, CancellationToken ct) => await db.LoginAttempts.Where(x => x.Key == key).ExecuteDeleteAsync(ct);
+}
+
+/// <summary>A failing log write must never block the user's request (T-01-2 Exceptions) but is always surfaced in the application log.</summary>
+public sealed class ResilientSecurityLog(ISecurityLog inner, Microsoft.Extensions.Logging.ILogger<ResilientSecurityLog> logger) : ISecurityLog
+{
+    public async Task WriteAsync(SecurityEventData e, CancellationToken ct)
+    {
+        try { await inner.WriteAsync(e, ct); }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        { logger.LogError(ex, "Security event could not be stored: {Action}/{Outcome}", e.Action, e.Outcome); }   // no secrets are part of the event
+    }
 }
 
 public sealed class EfSecurityLog(GeoAssetsDbContext db, IClock clock) : ISecurityLog

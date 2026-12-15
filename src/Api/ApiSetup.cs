@@ -19,8 +19,8 @@ public static class ApiSetup
         services.AddGeoAssetsInfrastructure(config);
         services.Configure<ApiSecurityOptions>(o => { if (bool.TryParse(config["Auth:SecureCookie"], out var b)) o.SecureCookie = b; });
         services.AddAuthentication(AuthConstants.Scheme).AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>(AuthConstants.Scheme, null);
-        // Secure by default: every endpoint requires a session unless it is explicitly [AllowAnonymous] (AC-AUTH-08).
-        services.AddAuthorizationBuilder().SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+        services.AddGeoAssetsPolicies();   // deny by default + named policies (Authenticated, AdminOnly)
+        services.AddSingleton<IEndpointModule, AuthEndpoints>();
         return services;
     }
 

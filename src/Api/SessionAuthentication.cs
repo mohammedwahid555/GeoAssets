@@ -39,6 +39,10 @@ public sealed class SessionAuthenticationHandler(IOptionsMonitor<AuthenticationS
 
     protected override async Task HandleForbiddenAsync(AuthenticationProperties properties)
     {
+        // authorization denials are security events (spec §5.7); the route is logged, never the body or query
+        long.TryParse(Context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out var uid);
+        await Context.RequestServices.GetRequiredService<ISecurityLog>().WriteAsync(
+            new SecurityEventData("authz_denied", "denied", uid == 0 ? null : uid, "route", Request.Method + " " + Request.Path, Context.Connection.RemoteIpAddress?.ToString(), Context.TraceIdentifier), Context.RequestAborted);
         Response.StatusCode = StatusCodes.Status403Forbidden;
         await Response.WriteAsJsonAsync(new ApiError("forbidden", Context.TraceIdentifier));
     }

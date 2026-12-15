@@ -8,9 +8,9 @@ namespace GeoAssets.Api;
 public sealed record LoginRequest(string? Username, string? Password);
 public sealed record MeResponse(long Id, string Username, string DisplayName, string Role, string CsrfToken);
 
-public static class AuthEndpoints
+public sealed class AuthEndpoints : IEndpointModule
 {
-    public static void MapAuthEndpoints(this WebApplication app)
+    public void Map(IEndpointRouteBuilder app)
     {
         // No sign-up / registration endpoint exists by design (FR-AUTH-03, BR-08).
         app.MapPost("/auth/login", [AllowAnonymous] async (LoginRequest req, HttpContext ctx, AuthService auth, IOptions<ApiSecurityOptions> sec, CancellationToken ct) =>
@@ -33,7 +33,7 @@ public static class AuthEndpoints
             }
         });
 
-        app.MapPost("/auth/logout", async (HttpContext ctx, AuthService auth, CancellationToken ct) =>
+        app.MapPost("/auth/logout", [Authorize(Policy = Policies.Authenticated)] async (HttpContext ctx, AuthService auth, CancellationToken ct) =>
         {
             var token = (string)ctx.Items[AuthConstants.SessionTokenItem]!;
             long.TryParse(ctx.User.FindFirstValue(ClaimTypes.NameIdentifier), out var uid);
@@ -42,7 +42,7 @@ public static class AuthEndpoints
             return Results.NoContent();
         });
 
-        app.MapGet("/me", (HttpContext ctx) =>
+        app.MapGet("/me", [Authorize(Policy = Policies.Authenticated)] (HttpContext ctx) =>
         {
             var u = ctx.User; var token = (string)ctx.Items[AuthConstants.SessionTokenItem]!;
             return Results.Ok(new MeResponse(long.Parse(u.FindFirstValue(ClaimTypes.NameIdentifier)!), u.Identity!.Name!, u.FindFirstValue("display_name")!, u.FindFirstValue(ClaimTypes.Role)!, Csrf.TokenFor(token)));
