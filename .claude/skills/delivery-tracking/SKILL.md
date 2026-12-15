@@ -18,3 +18,10 @@ Rules live in `docs/00-workflow/PROJECT-TRACKING.md`; project facts in `project/
 
 ## Evidence rule
 Every "Done" cites evidence (PR link, test run, review). No evidence → not done.
+
+## Implementation loop (evidence from M0–M1 of GeoAssets; revise when contradicted)
+1. Implement from the task spec; write the tests the spec names *before* declaring done; run the pipeline command, not ad-hoc commands.
+2. Prefer **invariant tests over everything** (endpoint audit, role×route matrix, N-times race) to point examples — they found every product defect that mattered; give each harness a self-test that proves it can fail.
+3. Anything database- or concurrency-dependent is verified on the real database (CI service container or local); a database test that did not run is reported INCOMPLETE, never PASS.
+4. Record evidence per task with one command (`node tools/issue-evidence.js <issue> "<evidence>"`): ticks everything except the human-review subtask, labels `status:awaiting-review`, never closes. Close only after the human review.
+5. Measure from commit timestamps and `usage-report.js`; per-task timers are optional and approximate when tasks share a commit.

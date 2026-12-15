@@ -38,3 +38,6 @@ Delivered with machine evidence (CI green on `main`, real PostGIS): T-00-1, T-00
 
 ## M0 human code review — approved by the client (2026-12-15)
 The client reviewed the M0 code and approved it ("راجعت الكود ... واعتمدته"). Recorded on issues #19, #20, #21, #22, #24 (human-review subtask ticked). Closed: #19, #20, #22, #24. **#21 (T-00-3) stays open**: its evidence "empty DB → schema in one command" (standalone `migrate`) is still pending because Docker is not yet usable on the owner's machine (not found on 2026-12-15). Gate G4 (#62) stays open for the remaining milestones.
+
+## M1 interim checkpoint (2026-12-15)
+Delivered with machine evidence (CI green, real PostGIS): T-00-5, T-01-1, T-01-2, T-01-3, T-01-4, T-01-5, T-01-6 — issues #23, #25–#30 carry the evidence, label `status:awaiting-review`, human-review subtask open. **Open in M1:** T-03-7 (#45, tiles study) — blocked: no Docker on the build machine; **#21 (T-00-3)** still lacks the standalone `migrate` evidence. Measurements: `time-and-efficiency-log.md` §11. Next by plan: M2 (categories, location validation, asset core/forms, edit, soft delete, proximity); T-03-7 continues when a tile toolchain (Docker) is available.
