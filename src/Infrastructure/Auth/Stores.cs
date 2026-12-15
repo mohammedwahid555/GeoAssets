@@ -33,14 +33,15 @@ public sealed class EfSessionStore(GeoAssetsDbContext db) : ISessionStore
     public async Task<User?> ValidateAsync(string token, DateTimeOffset now, TimeSpan idle, CancellationToken ct)
     {
         var id = HashOf(token);
-        var s = await db.Sessions.FirstOrDefaultAsync(x => x.IdHash == id, ct);
+        var s = await db.Sessions.AsNoTracking().FirstOrDefaultAsync(x => x.IdHash == id, ct);
         if (s is null) return null;
         if (s.ExpiresAt <= now || s.LastSeenAt + idle <= now) { await DeleteAsync(token, ct); return null; }
         var user = await db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == s.UserId, ct);   // reloaded on EVERY request (FR-USR-07)
         if (user is null || !user.Active) { await DeleteAsync(token, ct); return null; }
-        s.LastSeenAt = now;
-        await db.SaveChangesAsync(ct);
-        return user;
+        // Atomic touch: if another request deleted this session in the meantime (deactivation, reset, logout) zero rows change and the session is simply invalid —
+        // a tracked update here threw a concurrency exception (HTTP 500) in the last-Admin race test.
+        var touched = await db.Sessions.Where(x => x.IdHash == id).ExecuteUpdateAsync(u => u.SetProperty(x => x.LastSeenAt, now), ct);
+        return touched == 0 ? null : user;
     }
 
     public async Task DeleteAsync(string token, CancellationToken ct)
