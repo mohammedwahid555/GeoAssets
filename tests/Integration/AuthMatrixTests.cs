@@ -77,7 +77,7 @@ public class AuthMatrixTests(DbFixture fx) : IClassFixture<DbFixture>, IDisposab
     public async Task Each_row_behaves_as_declared_for_anonymous_viewer_and_admin()
     {
         var viewer = await Session.LoginAsync(_f, await Seed.UserAsync(fx, role: Roles.Viewer)); var admin = await Session.LoginAsync(_f, await Seed.UserAsync(fx, role: Roles.Admin));
-        foreach (var (method, route, access) in AuthMatrix.Entries)
+        foreach (var (method, route, access) in AuthMatrix.Entries.OrderBy(e => e.Route == "/auth/logout"))   // logout ends the very sessions used by the other rows, so it runs last
         {
             var url = AuthMatrix.Concrete(route); var m = new HttpMethod(method);
             if (access != Access.Public)
