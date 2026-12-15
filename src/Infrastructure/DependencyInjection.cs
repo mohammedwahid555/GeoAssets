@@ -21,6 +21,8 @@ public static class DependencyInjection
         s.AddScoped<ISessionStore, EfSessionStore>();
         s.AddScoped<ILoginAttemptStore, EfLoginAttemptStore>();
         s.AddScoped<ISecurityLog, EfSecurityLog>();
+        s.AddScoped<IFirstAdminStore, EfFirstAdminStore>();
+        s.AddScoped<BootstrapAdminService>();
         s.AddSingleton(new AuthOptions
         {
             IdleTimeout = TimeSpan.FromMinutes(Num("Auth:IdleMinutes", 30)),

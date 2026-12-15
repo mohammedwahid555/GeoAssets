@@ -87,3 +87,25 @@ public sealed class EfSecurityLog(GeoAssetsDbContext db, IClock clock) : ISecuri
         await db.SaveChangesAsync(ct);
     }
 }
+
+public sealed class EfFirstAdminStore(GeoAssetsDbContext db) : IFirstAdminStore
+{
+    public async Task<FirstAdminResult> TryCreateFirstAdminAsync(User admin, CancellationToken ct)
+    {
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        // Serialises concurrent bootstrap runs (different usernames included); released automatically at commit/rollback.
+        await db.Database.ExecuteSqlRawAsync("select pg_advisory_xact_lock(hashtext('geoassets:first-admin'))", ct);
+        if (await db.Users.AnyAsync(u => u.Role == Roles.Admin, ct)) return FirstAdminResult.AdminAlreadyExists;
+        try
+        {
+            db.Users.Add(admin);
+            await db.SaveChangesAsync(ct);
+            await tx.CommitAsync(ct);
+            return FirstAdminResult.Created;
+        }
+        catch (DbUpdateException e) when (e.InnerException is PostgresException { SqlState: "23505" })
+        {
+            return FirstAdminResult.UsernameTaken;   // unique username key (BR-19)
+        }
+    }
+}

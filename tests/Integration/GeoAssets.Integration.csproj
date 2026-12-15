@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Api\GeoAssets.Api.csproj" />
+    <ProjectReference Include="..\..\src\Cli\GeoAssets.Cli.csproj" />
   </ItemGroup>
 
 </Project>
