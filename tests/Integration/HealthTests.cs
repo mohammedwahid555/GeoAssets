@@ -1,15 +1,13 @@
 using System.Net;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
+using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace GeoAssets.Integration;
 
 public class HealthTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
     [Fact]
-    public async Task Health_returns_ok_with_request_id()
+    public async Task Health_returns_ok_with_request_id_and_needs_no_database()
     {
         var res = await factory.CreateClient().GetAsync("/health");
         Assert.Equal(HttpStatusCode.OK, res.StatusCode);
@@ -17,22 +15,14 @@ public class HealthTests(WebApplicationFactory<Program> factory) : IClassFixture
     }
 
     [Fact]
-    public async Task Unhandled_exception_returns_error_model_without_details()
+    public async Task Unexpected_failure_returns_the_error_model_without_any_internal_detail()   // spec §4.2: no stack, no SQL, no connection string
     {
-        var client = factory.WithWebHostBuilder(b => b.ConfigureServices(s => s.AddTransient<IStartupFilter, ThrowingFilter>())).CreateClient();
-        var res = await client.GetAsync("/boom");
+        using var broken = new ApiFactory("Host=127.0.0.1;Port=1;Database=nodb;Username=nouser;Password=super-secret-pw;Timeout=1;Command Timeout=1");
+        var res = await broken.CreateClient().PostAsJsonAsync("/auth/login", new { username = "someone", password = "some-password-1234" });   // needs the database, which is unreachable
         Assert.Equal(HttpStatusCode.InternalServerError, res.StatusCode);
         var body = await res.Content.ReadAsStringAsync();
         Assert.Contains("\"code\":\"internal\"", body);
-        Assert.DoesNotContain("secret-detail", body);   // no stack/message leaked (spec §4.2)
-    }
-
-    private sealed class ThrowingFilter : IStartupFilter
-    {
-        public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) => app =>
-        {
-            next(app);
-            app.Map("/boom", b => b.Run(_ => throw new InvalidOperationException("secret-detail")));
-        };
+        Assert.Contains("requestId", body);
+        foreach (var leak in new[] { "super-secret-pw", "127.0.0.1", "nouser", "Npgsql", "   at " }) Assert.DoesNotContain(leak, body);
     }
 }

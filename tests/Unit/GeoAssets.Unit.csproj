@@ -18,6 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Domain\GeoAssets.Domain.csproj" />
     <ProjectReference Include="..\..\src\Application\GeoAssets.Application.csproj" />
+    <ProjectReference Include="..\..\src\Infrastructure\GeoAssets.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

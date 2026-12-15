@@ -1,4 +1,7 @@
 using System.Diagnostics;
+using GeoAssets.Infrastructure;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Diagnostics;
 
 namespace GeoAssets.Api;
@@ -13,6 +16,11 @@ public static class ApiSetup
     public static IServiceCollection AddGeoAssetsApi(this IServiceCollection services, IConfiguration config)
     {
         services.AddProblemDetails();
+        services.AddGeoAssetsInfrastructure(config);
+        services.Configure<ApiSecurityOptions>(o => { if (bool.TryParse(config["Auth:SecureCookie"], out var b)) o.SecureCookie = b; });
+        services.AddAuthentication(AuthConstants.Scheme).AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>(AuthConstants.Scheme, null);
+        // Secure by default: every endpoint requires a session unless it is explicitly [AllowAnonymous] (AC-AUTH-08).
+        services.AddAuthorizationBuilder().SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
         return services;
     }
 
@@ -34,6 +42,9 @@ public static class ApiSetup
             ctx.Response.StatusCode = StatusCodes.Status500InternalServerError;
             await ctx.Response.WriteAsJsonAsync(new ApiError("internal", ctx.TraceIdentifier));
         }));
+        app.UseAuthentication();
+        app.UseCsrfProtection();
+        app.UseAuthorization();
         return app;
     }
 }

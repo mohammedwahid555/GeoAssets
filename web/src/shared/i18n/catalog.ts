@@ -39,6 +39,7 @@ export const catalog = {
   'error.image_type': { ar: 'نوع الصورة غير مدعوم (JPG أو PNG).', en: 'Unsupported image type (JPG or PNG).' },
   'error.image_size': { ar: 'حجم الصورة يتجاوز 5 ميغابايت.', en: 'The image exceeds 5 MB.' },
   'error.forbidden': { ar: 'ليست لديك صلاحية لهذا الإجراء.', en: 'You do not have permission for this action.' },
+  'error.csrf': { ar: 'تعذر التحقق من الطلب. أعد تحميل الصفحة.', en: 'The request could not be verified. Reload the page.' },
   'error.unauthenticated': { ar: 'انتهت الجلسة. سجّل الدخول من جديد.', en: 'Your session ended. Please sign in again.' },
 } as const satisfies Record<string, Entry>;
 

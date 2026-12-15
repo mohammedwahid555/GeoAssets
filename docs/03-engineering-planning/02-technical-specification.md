@@ -36,9 +36,9 @@ Conventions: `uuid`/`bigint` ids as noted, `timestamptz` UTC, `version int not n
 ### 4.1 Endpoints (JSON; all require a session except login; Viewer = read endpoints only)
 | Method + path | Role | Request | Success | Errors |
 |---|---|---|---|---|
-| POST /auth/login | public | {username, password} | 204 + cookie | 401 `invalid_credentials` (same for unknown/wrong/deactivated), 429 `too_many_attempts` |
+| POST /auth/login | public | {username, password} | 204 + cookie | 401 `invalid_credentials` (same for unknown/wrong/deactivated), 429 `too_many_attempts` (with `Retry-After`; the failure that reaches the threshold already returns 429) |
 | POST /auth/logout | any | — | 204 | — |
-| GET /me | any | — | {id, username, displayName, role} | 401 |
+| GET /me | any | — | {id, username, displayName, role, **csrfToken**} (engineering change T-01-1: the client needs the per-session CSRF token; sent back as `X-CSRF-Token` on every state-changing request, otherwise 403 `csrf`) | 401 |
 | GET /users · POST /users | A | {username, displayName, password, role} | list / 201 | 400 `validation`, 409 `username_taken` |
 | PATCH /users/{id} | A | {displayName?, role?, active?, version} | 200 user | 409 `version_conflict`, 409 `last_admin`, 403 `self_change` |
 | POST /users/{id}/password | A | {password, version?} | 204 | 400 `weak_password` |
