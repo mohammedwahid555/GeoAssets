@@ -3,3 +3,4 @@ start,end,minutes,phase,activity,tokens_in,tokens_out,cost_usd
 2026-12-15T18:36:04.295Z,2026-12-15T18:46:01.123Z,10,Implementation,"T-01-1 sessions/login API",,,
 2026-12-15T18:46:01.251Z,2026-12-15T18:49:30.010Z,3,Implementation,"T-00-5 first-Admin bootstrap",,,
 2026-12-15T18:49:30.128Z,2026-12-15T18:51:03.697Z,2,Implementation,"T-01-2 authorization policies + security log",,,
+2026-12-15T18:51:03.816Z,2026-12-15T18:57:31.860Z,6,Implementation,"T-01-4 users API",,,
