@@ -25,7 +25,10 @@ public static class AuthMatrix
     ];
 
     public static IEnumerable<(string Method, string Route)> Actual(IEnumerable<Endpoint> endpoints)
-        => endpoints.OfType<RouteEndpoint>().SelectMany(e => (e.Metadata.GetMetadata<HttpMethodMetadata>()?.HttpMethods ?? ["GET"]).Select(m => (m, "/" + e.RoutePattern.RawText!.TrimStart('/'))));
+        => endpoints.OfType<RouteEndpoint>().SelectMany(e => (e.Metadata.GetMetadata<HttpMethodMetadata>()?.HttpMethods ?? ["GET"]).Select(m => (m, Normalise(e.RoutePattern.RawText!))));
+
+    /// <summary>"/users/" (a group root) and "/users" are the same route.</summary>
+    private static string Normalise(string raw) { var p = "/" + raw.Trim('/'); return p; }
 
     /// <summary>Actual endpoints without a matrix row, and rows whose endpoint no longer exists.</summary>
     public static (IReadOnlyList<string> Unlisted, IReadOnlyList<string> Stale) Compare(IEnumerable<(string Method, string Route)> actual, IEnumerable<(string Method, string Route, Access Access)> entries)
@@ -82,6 +85,7 @@ public class AuthMatrixTests(DbFixture fx) : IClassFixture<DbFixture>, IDisposab
                 var anon = await _f.CreateClient().SendAsync(new HttpRequestMessage(m, url));
                 Assert.True(anon.StatusCode == HttpStatusCode.Unauthorized, $"anonymous {method} {route} -> {(int)anon.StatusCode}");
             }
+            if (access == Access.Public) continue;   // public rows only need the anonymous-allowed property; their behaviour is covered by the auth tests
             var v = await viewer.Send(m, url, method == "GET" ? null : new { }); var a = await admin.Send(m, url, method == "GET" ? null : new { });
             if (access == Access.AdminOnly) { Assert.True(v.StatusCode == HttpStatusCode.Forbidden && await J.Code(v) == "forbidden", $"viewer {method} {route} -> {(int)v.StatusCode}"); }
             else if (route != "/auth/logout") Assert.True(!(v.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden), $"viewer {method} {route} -> {(int)v.StatusCode}");

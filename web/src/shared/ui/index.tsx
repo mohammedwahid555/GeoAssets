@@ -19,7 +19,10 @@ export function Field({ id, label, error, hint, children }: { id: string; label:
 
 export function Dialog({ title, onClose, closeLabel, children }: { title: string; onClose: () => void; closeLabel: string; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal?.(); }, []);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) { if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); }   // jsdom / very old browsers lack showModal
+  }, []);
   return (
     <dialog ref={ref} aria-labelledby="dlg-title" onCancel={e => { e.preventDefault(); onClose(); }} className="card">
       <h2 id="dlg-title">{title}</h2>

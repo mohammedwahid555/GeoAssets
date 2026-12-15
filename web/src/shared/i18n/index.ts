@@ -24,3 +24,9 @@ export function errorText(lang: Lang, code: string | undefined, requestId?: stri
   const base = catalog['error.generic'][lang];
   return requestId ? `${base} (${requestId})` : base;
 }
+
+/** Per-field validation code from the API (fields: { name: code }) → catalog text; unknown codes fall back to the generic message. */
+export function fieldText(lang: Lang, code: string | undefined): string {
+  const k = `field.${code ?? ''}` as Key;
+  return code && k in catalog ? catalog[k][lang] : catalog['error.generic'][lang];
+}
