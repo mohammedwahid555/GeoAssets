@@ -35,3 +35,6 @@ Client approved G3, the technology choices (ASP.NET Core, React, PostgreSQL/Post
 
 ## M0 checkpoint (2026-12-14)
 Delivered with machine evidence (CI green on `main`, real PostGIS): T-00-1, T-00-2, T-00-3, T-00-4, T-00-6. GitHub issues #19–#22 and #24 carry the evidence and the label `status:awaiting-review`; they are **not closed** because the human-review subtask is open (G4 per milestone). T-00-3's "empty DB → schema in one command" evidence is pending (CLI `migrate` not yet run standalone). T-00-5 is in M1 by plan. Measurements and the calibration decision: `time-and-efficiency-log.md` §10. Next: M1 (T-03-7 tiles study first, T-01-1 sessions/login).
+
+## M0 human code review — approved by the client (2026-12-15)
+The client reviewed the M0 code and approved it ("راجعت الكود ... واعتمدته"). Recorded on issues #19, #20, #21, #22, #24 (human-review subtask ticked). Closed: #19, #20, #22, #24. **#21 (T-00-3) stays open**: its evidence "empty DB → schema in one command" (standalone `migrate`) is still pending because Docker is not yet usable on the owner's machine (not found on 2026-12-15). Gate G4 (#62) stays open for the remaining milestones.
